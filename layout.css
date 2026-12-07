@@ -1,0 +1,441 @@
+/* layout.css — расположение блоков (версия для компьютера, ширина 1440px).
+   Размеры взяты из макета Figma и записаны в процентах, чтобы блоки менялись вместе с шириной экрана.
+   cqw = 1% ширины всего плаката (.poster). */
+
+/* ---------- Общее ---------- */
+body {
+  background-color: #000000;
+  color: #ffffff;
+}
+
+.poster {
+  container-type: inline-size; /* включает единицы cqw внутри плаката */
+  max-width: 1920px;
+  margin: 0 auto;
+  overflow: hidden; /* страница не прокручивается вбок */
+  --ticker-h: 2.353cqw; /* высота бегущей строки */
+}
+
+/* Скрытый чекбокс: на него нажимает label (так работает клик без JavaScript) */
+.toggle {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+/* ---------- 1. Первый экран ---------- */
+.hero {
+  position: relative;
+  display: grid;
+  align-content: center; /* на телефоне фото обрезается по центру */
+  aspect-ratio: 1440 / 705.37;
+  overflow: hidden;
+}
+
+.hero__stage {
+  position: relative;
+  aspect-ratio: 1440 / 705.37;
+}
+
+.hero__photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero__logo {
+  position: absolute;
+  left: 18.142%;
+  top: 33.04%;
+  width: 64.006%;
+  pointer-events: none;
+}
+
+/* Окна, которые загораются. Координаты — из макета (1440 x 705) */
+.light {
+  position: absolute;
+  background-color: #fff3ac;
+  opacity: 0; /* свет выключен, пока нет наведения */
+}
+.light--1 { left: 2.322%; top: 6.962%; width: 2.322%; height: 4.89%; }
+.light--2 { left: 6.386%; top: 27.556%; width: 2.322%; height: 4.888%; }
+.light--3 { left: 46.59%; top: 9.778%; width: 1.959%; height: 3.852%; }
+.light--4 { left: 88.607%; top: 11.11%; width: 2.975%; height: 6.222%; }
+.light--5 { left: 94.34%; top: 11.407%; width: 2.976%; height: 6.222%; }
+.light--6 { left: 94.194%; top: 38.519%; width: 3.338%; height: 6.519%; }
+.light--7 { left: 94.267%; top: 65.778%; width: 3.338%; height: 6.962%; }
+.light--8 { left: 6.386%; top: 68.592%; width: 2.322%; height: 4.89%; }
+.light--9 { left: 20.755%; top: 78.963%; width: 4.064%; height: 4.89%; }
+.light--10 { left: 20.827%; top: 16.889%; width: 3.992%; height: 5.185%; }
+
+/* ---------- 2 и 5. Бегущие строки и окна ---------- */
+.windows {
+  padding: 0.694cqw 0;
+}
+
+.marquee {
+  height: var(--ticker-h);
+  overflow: hidden;
+}
+
+.marquee__track {
+  display: flex;
+  width: max-content; /* дорожка шире экрана */
+}
+
+.marquee__group {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.marquee__group img {
+  display: block;
+  height: var(--ticker-h);
+  width: auto;
+  margin-right: 1.1cqw; /* пробел между повторами фразы */
+}
+
+.windows__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 1.88% 0 2.05%;
+  margin: 1.07cqw 0;
+}
+
+.window {
+  position: relative;
+}
+
+.window img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.window__yellow {
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: 0; /* жёлтая копия окна лежит поверх белой */
+}
+
+/* Ширина каждого окна из макета */
+.windows__row .window:nth-child(1) { width: 9.5cqw; }
+.windows__row .window:nth-child(2) { width: 10.465cqw; }
+.windows__row .window:nth-child(3) { width: 10.337cqw; }
+.windows__row .window:nth-child(4) { width: 9.877cqw; }
+.windows__row .window:nth-child(5) { width: 9.889cqw; }
+.windows__row .window:nth-child(6) { width: 10.244cqw; }
+.windows__row .window:nth-child(7) { width: 9.663cqw; }
+.windows__row .window:nth-child(8) { width: 9.891cqw; }
+
+/* ---------- 3. Фотоаппарат ---------- */
+.camera {
+  position: relative;
+  aspect-ratio: 1440 / 835.99;
+}
+
+.camera__photo {
+  position: absolute;
+  left: 8.91%;
+  top: 15.128%;
+  width: 84.41%;
+  height: 77.022%;
+  overflow: hidden; /* размытие не выходит за рамку */
+}
+
+.camera__photo img {
+  position: absolute;
+  left: -2%; /* фото чуть больше блока, чтобы по краям не было просвета при размытии */
+  top: -2%;
+  width: 104%;
+  height: 104%;
+  object-fit: cover;
+  filter: blur(1cqw);
+}
+
+.camera__flash {
+  position: absolute;
+  inset: 0;
+  background-color: #fff3ac;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.camera__frame {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  pointer-events: none;
+}
+
+.camera__shutter {
+  background-color: #000000; /* чёрный знак: в SVG он вырезан, под ним чёрный фон */
+  position: absolute;
+  left: 41.292%;
+  top: 36.627%;
+  width: 20.465%;
+  cursor: pointer;
+}
+
+.camera__shutter img {
+  display: block;
+  width: 100%;
+}
+
+.shutter__yellow {
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: 0;
+}
+
+/* ---------- 4. Фотоплёнки ---------- */
+.films {
+  position: relative;
+  aspect-ratio: 1440 / 616.6;
+}
+
+.film {
+  position: absolute;
+  width: 84.963%;
+  aspect-ratio: 1223.46 / 223.66;
+}
+
+.film--1 { left: 13.087%; top: 9.504%; }
+.film--2 { left: 1.742%; top: 54.62%; }
+
+/* Видимая часть: фото и подсветка видны только внутри окошек плёнки */
+.film__window {
+  position: absolute;
+  inset: 0;
+}
+
+.film--1 .film__window { clip-path: inset(0 14.2% 0 0); }
+.film--2 .film__window { clip-path: inset(0 0.45% 0 13.49%); }
+
+.film__track {
+  position: absolute;
+  top: 19%;
+  height: 63.5%;
+  width: 97.396%;
+  display: flex;
+}
+
+.film__track img {
+  flex: 0 0 11.111%;
+  width: 11.111%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.film--1 .film__track { left: 0; }
+.film--2 .film__track { left: 2.934%; } /* одно фото запасное слева */
+
+.film__cells {
+  position: absolute;
+  inset: 0;
+}
+
+.film__cell {
+  position: absolute;
+  top: 19%;
+  height: 63.5%;
+  width: 10.822%;
+  background-color: rgba(255, 243, 172, 0);
+}
+
+.film--1 .film__cell:nth-child(1) { left: 0%; }
+.film--1 .film__cell:nth-child(2) { left: 10.822%; }
+.film--1 .film__cell:nth-child(3) { left: 21.644%; }
+.film--1 .film__cell:nth-child(4) { left: 32.465%; }
+.film--1 .film__cell:nth-child(5) { left: 43.287%; }
+.film--1 .film__cell:nth-child(6) { left: 54.109%; }
+.film--1 .film__cell:nth-child(7) { left: 64.931%; }
+.film--1 .film__cell:nth-child(8) { left: 75.752%; }
+.film--2 .film__cell:nth-child(1) { left: 13.756%; }
+.film--2 .film__cell:nth-child(2) { left: 24.578%; }
+.film--2 .film__cell:nth-child(3) { left: 35.4%; }
+.film--2 .film__cell:nth-child(4) { left: 46.221%; }
+.film--2 .film__cell:nth-child(5) { left: 57.043%; }
+.film--2 .film__cell:nth-child(6) { left: 67.865%; }
+.film--2 .film__cell:nth-child(7) { left: 78.687%; }
+.film--2 .film__cell:nth-child(8) { left: 89.508%; }
+
+.film__strip {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  pointer-events: none; /* наведение проходит к кадрам под плёнкой */
+}
+
+.reel {
+  position: absolute;
+  pointer-events: none;
+}
+
+.reel--1 { left: 2.104%; top: 3.313%; width: 11.296%; }
+.reel--2 { left: 86.391%; top: 46.873%; width: 11.296%; }
+
+/* ---------- 6. Стирание воспоминаний ---------- */
+/* Сетка в процентах от макета 1440 x 601 */
+.memory {
+  position: relative;
+  display: grid;
+  grid-template-columns: 29fr 655fr 44fr 697fr 15fr;
+  grid-template-rows: 1fr 300fr 59fr 204fr 37fr;
+  aspect-ratio: 1440 / 601;
+}
+
+.memory__facade {
+  position: relative;
+  grid-column: 2;
+  grid-row: 2;
+}
+
+.memory__facade-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.memory__logo {
+  position: absolute;
+  left: 1.069%;
+  top: 8.99%;
+  width: 33.536%;
+}
+
+/* Кнопка: белая плашка, чёрный текст и спрайт диафрагмы */
+.erase,
+.erase__back {
+  grid-column: 2;
+  grid-row: 4;
+  width: 91.7%;
+  margin-left: 4.147%;
+  aspect-ratio: 600.68 / 203.71;
+  cursor: pointer;
+}
+
+.erase {
+  position: relative;
+  background-color: #ffffff;
+}
+
+/* Лежит поверх кнопки и скрыта, пока воспоминание не стёрто */
+.erase__back {
+  display: none;
+  z-index: 2;
+}
+
+.erase__sprite {
+  position: absolute;
+  left: 2.66%;
+  top: 3.53%;
+  width: 28.6%;
+  aspect-ratio: 1;
+  background-image: url("../images/aperture-sprite.png");
+  background-size: 1200% 100%; /* 12 кадров в одной полосе */
+  background-position: 0 0;    /* первый кадр: диафрагма открыта */
+  background-repeat: no-repeat;
+}
+
+.erase__text {
+  position: absolute;
+  left: 32.8%;
+  top: 10.3%;
+  width: 62.1%;
+}
+
+/* Правая фигурная рамка с фото */
+.memory__frame-box {
+  position: relative;
+  grid-column: 4;
+  grid-row: 1 / -1;
+  align-self: start;
+  aspect-ratio: 697 / 595;
+}
+
+.memory__photo {
+  position: absolute;
+  left: 2.737%;
+  top: 5.758%;
+  width: 95.908%;
+  height: 91.284%;
+  /* фото обрезано по форме рамки */
+  clip-path: polygon(25.15% 17.41%, 0% 17.41%, 0% 76.32%, 17.36% 90.77%, 14.18% 100%, 77.6% 100%, 72.89% 90.52%, 100% 84.52%, 100% 19.42%, 69.74% 17.37%, 71.04% 0%, 27.7% 0%);
+}
+
+.memory__photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.memory__flash {
+  position: absolute;
+  inset: 0;
+  background-color: #fff3ac;
+  opacity: 0;
+}
+
+/* Послеобраз: световое пятно после вспышки */
+.memory__afterimage {
+  position: absolute;
+  left: 25%;
+  top: 25%;
+  width: 50%;
+  height: 50%;
+  border-radius: 50%;
+  background-color: #fff3ac;
+  filter: blur(3cqw);
+  opacity: 0;
+}
+
+.memory__frame {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  pointer-events: none;
+}
+
+.memory__mark {
+  background-color: #000000; /* знак вырезан в SVG */
+  position: absolute;
+  left: 34.63%;
+  top: 39.877%;
+  width: 27.512%;
+  pointer-events: none;
+}
+
+/* ---------- 7. Финал ---------- */
+.final {
+  position: relative;
+  aspect-ratio: 1440 / 506.51;
+}
+
+.final__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Чёрные «заглушки» поверх горящих окон: когда они проявляются, свет гаснет */
+.final__light {
+  position: absolute;
+  background-color: #000000;
+  opacity: 0;
+}
+.final__light--1 { left: 95.833%; top: 56.07%; width: 2.292%; height: 6.515%; --delay: 2s; }
+.final__light--2 { left: 54.792%; top: 62.585%; width: 2.361%; height: 6.318%; --delay: 3.5s; }
+.final__light--3 { left: 79.653%; top: 71.075%; width: 2.569%; height: 7.305%; --delay: 5s; }
+.final__light--4 { left: 22.222%; top: 82.92%; width: 2.014%; height: 6.515%; --delay: 6.5s; }
+.final__light--5 { left: 25.694%; top: 82.92%; width: 2.014%; height: 6.515%; --delay: 8s; }

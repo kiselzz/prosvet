@@ -1,0 +1,85 @@
+/* adaptive.css — адаптивы.
+   Компьютер (от 1024px) описан в layout.css. Здесь — планшет и телефон. */
+
+/* ---------- Планшет и уже (до 1023px) ---------- */
+@media (max-width: 1023px) {
+  /* Блок стирания воспоминаний: кнопка сверху, под ней две фотографии рядом */
+  .memory {
+    grid-template-columns: 48.5fr 51.5fr;
+    grid-template-rows: auto auto;
+    column-gap: 2cqw;
+    row-gap: 3cqw;
+    aspect-ratio: auto;
+    padding: 3cqw 2cqw;
+  }
+
+  .erase,
+  .erase__back {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    width: 80%;
+    margin: 0 auto;
+  }
+
+  .memory__facade {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .memory__frame-box {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: stretch;
+  }
+
+  /* Логотип на фасаде крупнее — как в макете планшета и телефона */
+  .memory__logo {
+    left: 10%;
+    top: 11%;
+    width: 78%;
+  }
+}
+
+/* ---------- Телефон (до 599px) ---------- */
+@media (max-width: 599px) {
+  .poster {
+    --ticker-h: 3.98cqw; /* бегущая строка крупнее */
+  }
+
+  .marquee__group img {
+    margin-right: 2cqw;
+  }
+
+  /* Первый экран ниже: фото обрезается по центру, окна остаются на своих местах */
+  .hero {
+    aspect-ratio: 2.4 / 1;
+  }
+
+  .hero__logo {
+    left: 24%;
+    width: 52%;
+  }
+
+  /* Восемь окон в два ряда по четыре */
+  .windows__row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6cqw 3cqw;
+    padding: 0 5cqw;
+    margin: 4cqw 0;
+  }
+
+  .windows__row .window:nth-child(n) {
+    width: 100%;
+  }
+
+  .erase,
+  .erase__back {
+    width: 88%;
+  }
+
+  .memory {
+    padding: 4cqw 4cqw;
+    column-gap: 3cqw;
+  }
+}

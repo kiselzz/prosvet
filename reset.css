@@ -1,0 +1,26 @@
+/* reset.css — сброс стандартных стилей браузера */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background-color: #000000;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden; /* запрещаем горизонтальную прокрутку страницы */
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+label {
+  display: block;
+}

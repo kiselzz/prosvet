@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Просвет</title>
+  <link rel="stylesheet" href="stylesheets/style.css">
+</head>
+<body>
+<main class="poster">
+
+  <!-- 1. Первый экран: панельные дома -->
+  <section class="hero">
+    <div class="hero__stage">
+      <img class="hero__photo" src="images/hero-photo.jpg" alt="Панельные дома">
+      <span class="light light--1"></span>
+      <span class="light light--2"></span>
+      <span class="light light--3"></span>
+      <span class="light light--4"></span>
+      <span class="light light--5"></span>
+      <span class="light light--6"></span>
+      <span class="light light--7"></span>
+      <span class="light light--8"></span>
+      <span class="light light--9"></span>
+      <span class="light light--10"></span>
+    </div>
+    <img class="hero__logo" src="images/hero-logo.svg" alt="Просвет">
+  </section>
+
+  <!-- 2. Бегущие строки и окна -->
+  <section class="windows" id="windows-1">
+    <div class="marquee marquee--left">
+      <div class="marquee__track">
+        <div class="marquee__group"><img src="images/ticker.svg" alt=""><img src="images/ticker.svg" alt=""><img src="images/ticker.svg" alt=""></div>
+        <div class="marquee__group" aria-hidden="true"><img src="images/ticker.svg" alt=""><img src="images/ticker.svg" alt=""><img src="images/ticker.svg" alt=""></div>
+      </div>
+    </div>
+    <div class="windows__row">
+      <div class="window window--1">
+        <img class="window__white" src="images/window-1-off.svg" alt="Окно 1">
+        <img class="window__yellow" src="images/window-1-on.svg" alt="">
+      </div>
+      <div class="window window--2">
+        <img class="window__white" src="images/window-2-off.svg" alt="Окно 2">
+        <img class="window__yellow" src="images/window-2-on.svg" alt="">
+      </div>
+      <div class="window window--3">
+        <img class="window__white" src="images/window-3-off.svg" alt="Окно 3">
+        <img class="window__yellow" src="images/window-3-on.svg" alt="">
+      </div>
+      <div class="window window--4">
+        <img class="window__white" src="images/window-4-off.svg" alt="Окно 4">
+        <img class="window__yellow" src="images/window-4-on.svg" alt="">
+      </div>
+      <div class="window window--5">
+        <img class="window__white" src="images/window-5-off.svg" alt="Окно 5">
+        <img class="window__yellow" src="images/window-5-on.svg" alt="">
+      </div>
+      <div class="window window--6">
+        <img class="window__white" src="images/window-6-off.svg" alt="Окно 6">
+        <img class="window__yellow" src="images/window-6-on.svg" alt="">
+      </div>
+      <div class="window window--7">
+        <img class="window__white" src="images/window-7-off.svg" alt="Окно 7">
+        <img class="window__yellow" src="images/window-7-on.svg" alt="">
+      </div>
+      <div class="window window--8">
+        <img class="window__white" src="images/window-8-off.svg" alt="Окно 8">
+        <img class="window__yellow" src="images/window-8-on.svg" alt="">
+      </div>
+    </div>
+    <div class="marquee marquee--right">
+      <div class="marquee__track">
+        <div class="marquee__group"><img src="images/ticker.svg" alt=""><img src="images/ticker.svg" alt=""><img src="images/ticker.svg" alt=""></div>
+        <div class="marquee__group" aria-hidden="true"><img src="images/ticker.svg" alt=""><img src="images/ticker.svg" alt=""><img src="images/ticker.svg" alt=""></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Фотоаппарат: клик по квадрату (чекбокс + label) -->
+  <section class="camera">
+    <input class="toggle" type="checkbox" id="camera-toggle" aria-label="Сделать снимок">
+    <div class="camera__photo">
+      <img src="images/camera-photo.jpg" alt="Силуэт у окна">
+      <span class="camera__flash"></span>
+    </div>
+    <img class="camera__frame" src="images/camera-frame.svg" alt="">
+    <label class="camera__shutter" for="camera-toggle">
+      <img class="shutter__white" src="images/shutter.svg" alt="Нажми, чтобы сделать снимок">
+      <img class="shutter__yellow" src="images/shutter-hover.svg" alt="">
+    </label>
+  </section>
+
+  <!-- 4. Две фотоплёнки -->
+  <section class="films">
+    <div class="film film--1">
+      <div class="film__window">
+        <div class="film__track">
+          <img src="images/film-1-01.jpg" alt="Кадр плёнки">
+          <img src="images/film-1-02.jpg" alt="Кадр плёнки">
+          <img src="images/film-1-03.jpg" alt="Кадр плёнки">
+          <img src="images/film-1-04.jpg" alt="Кадр плёнки">
+          <img src="images/film-1-05.jpg" alt="Кадр плёнки">
+          <img src="images/film-1-06.jpg" alt="Кадр плёнки">
+          <img src="images/film-1-07.jpg" alt="Кадр плёнки">
+          <img src="images/film-1-08.jpg" alt="Кадр плёнки">
+          <img src="images/film-1-01.jpg" alt="Кадр плёнки">
+        </div>
+        <div class="film__cells">
+        <span class="film__cell"></span>
+        <span class="film__cell"></span>
+        <span class="film__cell"></span>
+        <span class="film__cell"></span>
+        <span class="film__cell"></span>
+        <span class="film__cell"></span>
+        <span class="film__cell"></span>
+        <span class="film__cell"></span>
+        </div>
+      </div>
+      <img class="film__strip" src="images/film-1-strip.svg" alt="">
+    </div>
+    <img class="reel reel--1" src="images/film-1-reel.svg" alt="">
+
+    <div class="film film--2">
+      <div class="film__window">
+        <div class="film__track">
+          <img src="images/film-2-08.jpg" alt="Кадр плёнки">
+          <img src="images/film-2-01.jpg" alt="Кадр плёнки">
+          <img src="images/film-2-02.jpg" alt="Кадр плёнки">
+          <img src="images/film-2-03.jpg" alt="Кадр плёнки">
+          <img src="images/film-2-04.jpg" alt="Кадр плёнки">
+          <img src="images/film-2-05.jpg" alt="Кадр плёнки">
+          <img src="images/film-2-06.jpg" alt="Кадр плёнки">
+          <img src="images/film-2-07.jpg" alt="Кадр плёнки">
+          <img src="images/film-2-08.jpg" alt="Кадр плёнки">
+        </div>
+        <div class="film__cells">
+        <span class="film__cell"></span>
+        <span class="film__cell"></span>
+        <span class="film__cell"></span>
+        <span class="film__cell"></span>
+        <span class="film__cell"></span>
+        <span class="film__cell"></span>
+        <span class="film__cell"></span>
+        <span class="film__cell"></span>
+        </div>
+      </div>
+      <img class="film__strip" src="images/film-2-strip.svg" alt="">
+    </div>
+    <img class="reel reel--2" src="images/film-2-reel.svg" alt="">
+  </section>
+
+  <!-- 5. Повтор бегущих строк и окон -->
+  <section class="windows" id="windows-2">
+    <div class="marquee marquee--left">
+      <div class="marquee__track">
+        <div class="marquee__group"><img src="images/ticker.svg" alt=""><img src="images/ticker.svg" alt=""><img src="images/ticker.svg" alt=""></div>
+        <div class="marquee__group" aria-hidden="true"><img src="images/ticker.svg" alt=""><img src="images/ticker.svg" alt=""><img src="images/ticker.svg" alt=""></div>
+      </div>
+    </div>
+    <div class="windows__row">
+      <div class="window window--1">
+        <img class="window__white" src="images/window-1-off.svg" alt="Окно 1">
+        <img class="window__yellow" src="images/window-1-on.svg" alt="">
+      </div>
+      <div class="window window--2">
+        <img class="window__white" src="images/window-2-off.svg" alt="Окно 2">
+        <img class="window__yellow" src="images/window-2-on.svg" alt="">
+      </div>
+      <div class="window window--3">
+        <img class="window__white" src="images/window-3-off.svg" alt="Окно 3">
+        <img class="window__yellow" src="images/window-3-on.svg" alt="">
+      </div>
+      <div class="window window--4">
+        <img class="window__white" src="images/window-4-off.svg" alt="Окно 4">
+        <img class="window__yellow" src="images/window-4-on.svg" alt="">
+      </div>
+      <div class="window window--5">
+        <img class="window__white" src="images/window-5-off.svg" alt="Окно 5">
+        <img class="window__yellow" src="images/window-5-on.svg" alt="">
+      </div>
+      <div class="window window--6">
+        <img class="window__white" src="images/window-6-off.svg" alt="Окно 6">
+        <img class="window__yellow" src="images/window-6-on.svg" alt="">
+      </div>
+      <div class="window window--7">
+        <img class="window__white" src="images/window-7-off.svg" alt="Окно 7">
+        <img class="window__yellow" src="images/window-7-on.svg" alt="">
+      </div>
+      <div class="window window--8">
+        <img class="window__white" src="images/window-8-off.svg" alt="Окно 8">
+        <img class="window__yellow" src="images/window-8-on.svg" alt="">
+      </div>
+    </div>
+    <div class="marquee marquee--right">
+      <div class="marquee__track">
+        <div class="marquee__group"><img src="images/ticker.svg" alt=""><img src="images/ticker.svg" alt=""><img src="images/ticker.svg" alt=""></div>
+        <div class="marquee__group" aria-hidden="true"><img src="images/ticker.svg" alt=""><img src="images/ticker.svg" alt=""><img src="images/ticker.svg" alt=""></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Стирание воспоминаний: клик по кнопке (чекбокс + label) -->
+  <section class="memory">
+    <!-- Две радиокнопки: первая стирает воспоминание, вторая возвращает его -->
+    <input class="toggle" type="radio" name="memory" id="erase-on" aria-label="Стереть воспоминания">
+    <input class="toggle" type="radio" name="memory" id="erase-off" aria-label="Вернуть воспоминания">
+
+    <div class="memory__facade">
+      <img class="memory__facade-photo" src="images/memory-facade.jpg" alt="Фасад панельного дома">
+      <img class="memory__logo" src="images/memory-logo.svg" alt="Просвет, повторяющийся логотип">
+    </div>
+
+    <!-- Прозрачная кнопка поверх: появляется после стирания и возвращает фото -->
+    <label class="erase__back" for="erase-off"></label>
+    <label class="erase" for="erase-on">
+      <span class="erase__sprite"></span>
+      <img class="erase__text" src="images/erase-text.svg" alt="Нажми, чтобы стереть воспоминания">
+    </label>
+
+    <div class="memory__frame-box">
+      <div class="memory__photo">
+        <img src="images/memory-window.jpg" alt="Окно панельного дома вечером">
+        <span class="memory__flash"></span>
+        <span class="memory__afterimage"></span>
+      </div>
+      <img class="memory__frame" src="images/memory-frame.svg" alt="">
+      <img class="memory__mark" src="images/memory-shutter.svg" alt="">
+    </div>
+  </section>
+
+  <!-- 7. Финал: окна гаснут -->
+  <section class="final">
+    <img class="final__image" src="images/final.jpg" alt="В окнах гаснет свет, но память остаётся">
+    <span class="final__light final__light--1"></span>
+    <span class="final__light final__light--2"></span>
+    <span class="final__light final__light--3"></span>
+    <span class="final__light final__light--4"></span>
+    <span class="final__light final__light--5"></span>
+  </section>
+
+</main>
+</body>
+</html>

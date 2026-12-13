@@ -378,62 +378,31 @@ body {
 .film--1 { left: 13.087%; top: 9.504%; }
 .film--2 { left: 1.742%; top: 54.62%; }
 
-/* Видимая часть: фото и подсветка видны только внутри окошек плёнки */
-.film__window {
-  position: absolute;
-  inset: 0;
-}
-
-.film--1 .film__window { clip-path: inset(0 14.2% 0 0); }
-.film--2 .film__window { clip-path: inset(0 0.45% 0 13.49%); }
+/* Маска остаётся у катушки, а кадры и перфорация едут вместе. */
+.film { overflow: hidden; }
+.film--1 { --wind: -85%; }
+.film--2 { --wind: 85%; }
 
 .film__track {
-  position: absolute;
-  top: 19%;
-  height: 63.5%;
-  width: 97.396%;
-  display: flex;
-}
-
-.film__track img {
-  flex: 0 0 11.111%;
-  width: 11.111%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.film--1 .film__track { left: 0; }
-.film--2 .film__track { left: 2.934%; } /* одно фото запасное слева */
-
-.film__cells {
   position: absolute;
   inset: 0;
 }
 
 .film__cell {
   position: absolute;
-  top: 19%;
-  height: 63.5%;
-  width: 10.822%;
-  background-color: rgba(255, 243, 172, 0);
+  width: 10.7891%;
+  height: 59.9124%;
+  overflow: hidden;
+  background: #fff3ac;
 }
 
-.film--1 .film__cell:nth-child(1) { left: 0%; }
-.film--1 .film__cell:nth-child(2) { left: 10.822%; }
-.film--1 .film__cell:nth-child(3) { left: 21.644%; }
-.film--1 .film__cell:nth-child(4) { left: 32.465%; }
-.film--1 .film__cell:nth-child(5) { left: 43.287%; }
-.film--1 .film__cell:nth-child(6) { left: 54.109%; }
-.film--1 .film__cell:nth-child(7) { left: 64.931%; }
-.film--1 .film__cell:nth-child(8) { left: 75.752%; }
-.film--2 .film__cell:nth-child(1) { left: 13.756%; }
-.film--2 .film__cell:nth-child(2) { left: 24.578%; }
-.film--2 .film__cell:nth-child(3) { left: 35.4%; }
-.film--2 .film__cell:nth-child(4) { left: 46.221%; }
-.film--2 .film__cell:nth-child(5) { left: 57.043%; }
-.film--2 .film__cell:nth-child(6) { left: 67.865%; }
-.film--2 .film__cell:nth-child(7) { left: 78.687%; }
-.film--2 .film__cell:nth-child(8) { left: 89.508%; }
+.film__cell img {
+  position: absolute;
+  max-width: none;
+  height: auto;
+  filter: grayscale(1) contrast(1.09) brightness(1.035);
+  transition: opacity .25s ease;
+}
 
 .film__strip {
   position: absolute;

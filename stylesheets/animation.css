@@ -87,32 +87,25 @@
 }
 
 /* ---------- 4. Фотоплёнки ---------- */
-/* Фото ездят под неподвижной плёнкой; плёнки не синхронны */
-.film--1 .film__track {
-  animation: film-left 9s ease-in-out infinite alternate;
+/* Кончик ленты остаётся у катушки. */
+.film__track {
+  animation: wind-film 15s ease-in-out infinite;
 }
 
 .film--2 .film__track {
-  animation: film-right 13s ease-in-out -4s infinite alternate;
+  animation-duration: 19s;
+  animation-delay: -12s;
 }
 
-@keyframes film-left {
-  from { transform: translateX(0); }
-  to   { transform: translateX(-11.111%); } /* на одно фото влево */
+@keyframes wind-film {
+  0%, 15%, 95%, 100% { transform: translateX(0); }
+  52%, 57% { transform: translateX(var(--wind)); }
 }
 
-@keyframes film-right {
-  from { transform: translateX(0); }
-  to   { transform: translateX(11.111%); }  /* на одно фото вправо */
-}
+.film__cell:is(:hover, :active) img { opacity: .53; }
 
-/* Наведение на кадр: полупрозрачная подсветка */
-.film__cell {
-  transition: background-color 0.4s ease;
-}
-
-.film__cell:hover {
-  background-color: rgba(255, 243, 172, 0.5);
+@media (hover: hover) {
+  .film__track:has(.film__cell:hover) { animation-play-state: paused; }
 }
 
 /* ---------- 6. Стирание воспоминаний ---------- */

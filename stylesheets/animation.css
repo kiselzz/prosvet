@@ -2,12 +2,12 @@
    Только цвет #fff3ac используется для подсветок и вспышек. */
 
 /* ---------- 1. Первый экран: окна загораются ---------- */
-.light {
+.lamp {
   transition: opacity 1.4s ease; /* свет медленно гаснет */
 }
 
-.light:hover {
-  opacity: 0.85;
+.lamp:hover {
+  opacity: 1;
   transition: opacity 0.3s ease; /* свет включается быстрее */
 }
 

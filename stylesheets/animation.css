@@ -50,24 +50,40 @@
   opacity: 1;
 }
 
-/* Фото размыто, пока нет нажатия */
-.camera__photo img {
-  transition: filter 1.4s ease 0.3s; /* задержка: сначала вспышка */
+/* Смена кадров в момент расфокусировки. */
+.camera__lit {
+  transition: opacity .32s ease;
 }
 
-/* Нажатие: вспышка, затем фото становится чётким */
+#camera-toggle:checked ~ .camera__photo .camera__lit {
+  opacity: 1;
+  transition: opacity .42s ease .22s;
+}
+
 #camera-toggle:checked ~ .camera__photo img {
-  filter: blur(0);
+  animation: camera-focus 1.25s ease-in-out;
 }
 
 #camera-toggle:checked ~ .camera__photo .camera__flash {
-  animation: flash 1s ease-out;
+  animation: camera-warmth 1.25s ease-in-out;
 }
 
-@keyframes flash {
-  0%   { opacity: 0; }
-  12%  { opacity: 1; }
-  100% { opacity: 0; }
+@keyframes camera-focus {
+  0%, 100% { filter: blur(0); }
+  32%, 43% { filter: blur(clamp(5px, 1.1cqw, 22px)); }
+}
+
+@keyframes camera-warmth {
+  0%, 100% { opacity: 0; }
+  35% { opacity: .31; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #camera-toggle:checked ~ .camera__photo img,
+  #camera-toggle:checked ~ .camera__photo .camera__flash {
+    animation: none;
+    transition-delay: 0s;
+  }
 }
 
 /* ---------- 4. Фотоплёнки ---------- */

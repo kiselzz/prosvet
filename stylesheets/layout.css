@@ -312,12 +312,19 @@ body {
 
 .camera__photo img {
   position: absolute;
-  left: -2%; /* фото чуть больше блока, чтобы по краям не было просвета при размытии */
-  top: -2%;
-  width: 104%;
-  height: 104%;
-  object-fit: cover;
-  filter: blur(1cqw);
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+
+/* Компенсируем разные поля исходных кадров. */
+.camera__photo .camera__lit {
+  left: -0.412%;
+  top: -0.444%;
+  width: 100.589%;
+  height: 102.106%;
+  opacity: 0;
 }
 
 .camera__flash {

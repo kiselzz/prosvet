@@ -344,7 +344,6 @@ body {
 }
 
 .camera__shutter {
-  background-color: #000000; /* чёрный знак: в SVG он вырезан, под ним чёрный фон */
   position: absolute;
   left: 41.292%;
   top: 36.627%;

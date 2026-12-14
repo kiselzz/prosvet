@@ -61,24 +61,24 @@
 }
 
 /* ---------- 2 и 5. Окна: индивидуальный ритм персонажей ---------- */
-/* Один и тот же персонаж сохраняет свой характер в обоих рядах. */
-.window--1 { --window-on: .32s; --window-off: 2.2s; }
-.window--2 { --window-on: .48s; --window-off: 2.8s; }
-.window--3 { --window-on: .08s; --window-off: 1.7s; } /* читает */
-.window--4 { --window-on: .95s; --window-off: 3.8s; } /* курильщик */
-.window--5 { --window-on: .65s; --window-off: 2.6s; }
-.window--6 { --window-on: .21s; --window-off: 2.0s; }
-.window--7 { --window-on: .40s; --window-delay: .22s; --window-off: 3.1s; } /* шляпа */
-.window--8 { --window-on: .56s; --window-off: 3.4s; }
+/* Различаются не только длительности, но и темп набора яркости. */
+.window--1 { --window-on: .38s; --window-off: 2.4s; --window-ease: ease-out; }
+.window--2 { --window-on: .70s; --window-off: 4.5s; --window-ease: cubic-bezier(.5,0,.4,1); }
+.window--3 { --window-on: .06s; --window-off: .85s; --window-ease: linear; } /* читает: почти щелчок */
+.window--4 { --window-on: 1.65s; --window-off: 7s; --window-ease: cubic-bezier(.55,0,.35,1); --window-fade: cubic-bezier(.35,0,.65,1); } /* курильщик: медленная затяжка */
+.window--5 { --window-on: 1.05s; --window-off: 3.2s; --window-ease: cubic-bezier(.15,.7,.25,1); }
+.window--6 { --window-on: .17s; --window-off: 1.5s; --window-ease: ease-out; }
+.window--7 { --window-on: .23s; --window-delay: .48s; --window-off: 5.2s; --window-ease: ease-out; } /* шляпа: пауза, затем резкое включение */
+.window--8 { --window-on: 1.25s; --window-off: 5.8s; --window-ease: linear; }
 
 .window__yellow {
-  transition: opacity var(--window-off, 2.5s) ease;
+  transition: opacity var(--window-off, 2.5s) var(--window-fade, ease);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .window:hover .window__yellow {
     opacity: 1;
-    transition: opacity var(--window-on, .13s) ease-out var(--window-delay, 0s);
+    transition: opacity var(--window-on, .13s) var(--window-ease, ease-out) var(--window-delay, 0s);
   }
 }
 @media (prefers-reduced-motion: reduce) {

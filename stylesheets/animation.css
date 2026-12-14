@@ -129,8 +129,18 @@
 }
 
 /* Свет в окнах. Рамка и сквозной знак остаются резкими. */
-.memory__mark img { transition: filter .2s ease; }
-.memory__mark:hover img { filter: sepia(1) saturate(3) hue-rotate(10deg); }
+.memory__mark::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: #fff3ac;
+  -webkit-mask: url("../images/memory-shutter.svg") center / contain no-repeat;
+  mask: url("../images/memory-shutter.svg") center / contain no-repeat;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .2s ease;
+}
+.memory__mark:hover::after { opacity: 1; }
 .house__lit { transition: opacity .32s ease; }
 #house-toggle:checked ~ .memory__photo .house__lit {
   opacity: 1;

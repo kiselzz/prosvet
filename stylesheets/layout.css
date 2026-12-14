@@ -28,24 +28,17 @@ body {
 .hero {
   position: relative;
   display: grid;
-  align-content: center; /* на телефоне фото обрезается по центру */
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
   aspect-ratio: 1440 / 705.37;
   overflow: hidden;
 }
 
 .hero__stage {
-  position: relative;
-  justify-self: center;
-  width: 104.41%; /* фото чуть шире экрана, чтобы закрыть блок по высоте */
-  aspect-ratio: 1831 / 859;
-}
-
-.hero__photo {
-  filter: url(#facade-detail);
   display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+  width: 104.42%;
+  height: auto;
+  isolation: isolate;
 }
 
 .hero__logo {
@@ -56,183 +49,12 @@ body {
   pointer-events: none;
 }
 
-/* Горящие окна: готовые картинки лежат поверх фото точно на своих местах */
+/* Вложенные SVG показывают только стекло из светлого кадра. */
 .lamp {
-  position: absolute;
-  opacity: 0; /* свет выключен, пока нет наведения */
+  opacity: 0;
+  mix-blend-mode: screen;
+  pointer-events: all;
 }
-
-/* Положение каждого горящего окна на фото (% от размера фото 1831 x 859) */
-.lamp-001 { left: 53.195%; top: 1.164%; width: 3.441%; height: 4.773%; }
-.lamp-002 { left: 58.110%; top: 0.815%; width: 2.185%; height: 4.540%; }
-.lamp-003 { left: 61.715%; top: 1.164%; width: 3.386%; height: 4.424%; }
-.lamp-004 { left: 74.222%; top: 0.349%; width: 1.092%; height: 8.265%; }
-.lamp-005 { left: 75.369%; top: 0.349%; width: 0.819%; height: 6.286%; }
-.lamp-006 { left: 88.094%; top: 0.233%; width: 3.605%; height: 4.889%; }
-.lamp-007 { left: 94.047%; top: 0.233%; width: 3.605%; height: 4.889%; }
-.lamp-008 { left: 46.095%; top: 1.513%; width: 2.185%; height: 4.773%; }
-.lamp-009 { left: 49.590%; top: 1.513%; width: 2.185%; height: 4.540%; }
-.lamp-010 { left: 1.857%; top: 7.218%; width: 2.512%; height: 5.821%; }
-.lamp-011 { left: 5.898%; top: 7.218%; width: 2.567%; height: 5.937%; }
-.lamp-012 { left: 10.104%; top: 6.868%; width: 3.987%; height: 5.937%; }
-.lamp-013 { left: 15.784%; top: 7.218%; width: 2.785%; height: 5.821%; }
-.lamp-014 { left: 20.098%; top: 7.218%; width: 4.260%; height: 5.471%; }
-.lamp-015 { left: 59.749%; top: 7.683%; width: 0.710%; height: 1.513%; }
-.lamp-016 { left: 46.095%; top: 10.128%; width: 2.185%; height: 4.773%; }
-.lamp-017 { left: 49.700%; top: 10.128%; width: 2.239%; height: 4.657%; }
-.lamp-018 { left: 53.195%; top: 9.662%; width: 3.495%; height: 5.006%; }
-.lamp-019 { left: 58.165%; top: 10.128%; width: 2.185%; height: 4.773%; }
-.lamp-020 { left: 61.715%; top: 9.779%; width: 3.550%; height: 5.006%; }
-.lamp-021 { left: 75.314%; top: 12.573%; width: 0.928%; height: 7.916%; }
-.lamp-022 { left: 88.258%; top: 12.107%; width: 3.550%; height: 7.567%; }
-.lamp-023 { left: 94.102%; top: 11.991%; width: 3.550%; height: 7.683%; }
-.lamp-024 { left: 73.621%; top: 14.552%; width: 0.874%; height: 6.636%; }
-.lamp-025 { left: 72.474%; top: 16.182%; width: 0.710%; height: 6.403%; }
-.lamp-026 { left: 72.911%; top: 15.483%; width: 0.765%; height: 6.286%; }
-.lamp-027 { left: 1.857%; top: 18.044%; width: 2.403%; height: 5.821%; }
-.lamp-028 { left: 5.898%; top: 17.928%; width: 2.567%; height: 5.937%; }
-.lamp-029 { left: 10.104%; top: 17.695%; width: 3.823%; height: 5.937%; }
-.lamp-030 { left: 15.838%; top: 17.695%; width: 2.840%; height: 5.821%; }
-.lamp-031 { left: 46.095%; top: 18.976%; width: 2.185%; height: 5.239%; }
-.lamp-032 { left: 49.645%; top: 18.976%; width: 2.130%; height: 4.889%; }
-.lamp-033 { left: 53.304%; top: 18.976%; width: 3.332%; height: 4.657%; }
-.lamp-034 { left: 58.165%; top: 18.743%; width: 2.567%; height: 5.006%; }
-.lamp-035 { left: 61.715%; top: 18.743%; width: 3.495%; height: 4.773%; }
-.lamp-036 { left: 67.777%; top: 20.256%; width: 0.983%; height: 2.212%; }
-.lamp-037 { left: 69.361%; top: 20.256%; width: 1.638%; height: 2.328%; }
-.lamp-038 { left: 33.370%; top: 23.050%; width: 0.928%; height: 1.397%; }
-.lamp-039 { left: 35.609%; top: 22.934%; width: 0.492%; height: 1.281%; }
-.lamp-040 { left: 67.777%; top: 24.098%; width: 0.983%; height: 2.212%; }
-.lamp-041 { left: 14.637%; top: 26.542%; width: 0.546%; height: 1.164%; }
-.lamp-042 { left: 33.370%; top: 25.029%; width: 0.983%; height: 1.397%; }
-.lamp-043 { left: 69.689%; top: 26.310%; width: 0.710%; height: 1.513%; }
-.lamp-044 { left: 75.369%; top: 26.542%; width: 0.765%; height: 7.451%; }
-.lamp-045 { left: 88.203%; top: 26.193%; width: 3.659%; height: 7.683%; }
-.lamp-046 { left: 94.156%; top: 26.193%; width: 3.550%; height: 7.567%; }
-.lamp-047 { left: 1.857%; top: 28.754%; width: 2.403%; height: 5.821%; }
-.lamp-048 { left: 5.898%; top: 28.871%; width: 2.567%; height: 5.821%; }
-.lamp-049 { left: 10.158%; top: 28.638%; width: 4.096%; height: 6.170%; }
-.lamp-050 { left: 15.948%; top: 28.638%; width: 2.785%; height: 5.821%; }
-.lamp-051 { left: 20.481%; top: 28.754%; width: 3.878%; height: 5.821%; }
-.lamp-052 { left: 33.370%; top: 27.125%; width: 0.928%; height: 1.513%; }
-.lamp-053 { left: 35.500%; top: 27.241%; width: 0.710%; height: 1.630%; }
-.lamp-054 { left: 46.095%; top: 27.939%; width: 2.185%; height: 5.006%; }
-.lamp-055 { left: 49.645%; top: 27.823%; width: 2.185%; height: 4.773%; }
-.lamp-056 { left: 53.140%; top: 27.590%; width: 3.605%; height: 4.889%; }
-.lamp-057 { left: 58.001%; top: 27.707%; width: 2.403%; height: 4.773%; }
-.lamp-058 { left: 61.770%; top: 27.707%; width: 3.441%; height: 4.657%; }
-.lamp-059 { left: 67.777%; top: 28.056%; width: 1.038%; height: 2.445%; }
-.lamp-060 { left: 69.361%; top: 28.056%; width: 1.693%; height: 2.445%; }
-.lamp-061 { left: 72.365%; top: 27.939%; width: 0.819%; height: 5.937%; }
-.lamp-062 { left: 74.604%; top: 27.008%; width: 0.601%; height: 7.218%; }
-.lamp-063 { left: 33.370%; top: 29.336%; width: 0.928%; height: 1.397%; }
-.lamp-064 { left: 35.718%; top: 29.220%; width: 0.492%; height: 1.281%; }
-.lamp-065 { left: 62.261%; top: 30.850%; width: 0.874%; height: 1.281%; }
-.lamp-066 { left: 32.824%; top: 31.432%; width: 0.546%; height: 1.164%; }
-.lamp-067 { left: 34.626%; top: 31.548%; width: 0.546%; height: 1.164%; }
-.lamp-068 { left: 67.777%; top: 32.363%; width: 1.038%; height: 2.328%; }
-.lamp-069 { left: 69.361%; top: 32.130%; width: 1.529%; height: 2.212%; }
-.lamp-070 { left: 70.235%; top: 32.829%; width: 0.546%; height: 1.281%; }
-.lamp-071 { left: 14.746%; top: 37.369%; width: 0.546%; height: 1.164%; }
-.lamp-072 { left: 35.336%; top: 37.485%; width: 0.983%; height: 1.397%; }
-.lamp-073 { left: 46.150%; top: 36.671%; width: 2.185%; height: 4.773%; }
-.lamp-074 { left: 49.700%; top: 36.671%; width: 2.185%; height: 4.773%; }
-.lamp-075 { left: 53.304%; top: 36.671%; width: 3.495%; height: 4.889%; }
-.lamp-076 { left: 61.824%; top: 36.671%; width: 3.495%; height: 4.773%; }
-.lamp-077 { left: 67.723%; top: 36.205%; width: 1.038%; height: 2.212%; }
-.lamp-078 { left: 69.361%; top: 36.205%; width: 1.638%; height: 2.328%; }
-.lamp-079 { left: 1.857%; top: 39.581%; width: 2.567%; height: 5.821%; }
-.lamp-080 { left: 5.953%; top: 39.581%; width: 2.512%; height: 5.821%; }
-.lamp-081 { left: 10.158%; top: 39.464%; width: 4.205%; height: 6.403%; }
-.lamp-082 { left: 16.057%; top: 39.697%; width: 2.567%; height: 5.588%; }
-.lamp-083 { left: 20.317%; top: 39.464%; width: 4.260%; height: 5.937%; }
-.lamp-084 { left: 47.679%; top: 38.882%; width: 1.038%; height: 2.328%; }
-.lamp-085 { left: 67.886%; top: 40.047%; width: 1.038%; height: 2.212%; }
-.lamp-086 { left: 72.529%; top: 39.348%; width: 0.874%; height: 6.868%; }
-.lamp-087 { left: 74.058%; top: 39.581%; width: 0.601%; height: 7.218%; }
-.lamp-088 { left: 75.423%; top: 40.163%; width: 0.819%; height: 8.033%; }
-.lamp-089 { left: 88.312%; top: 40.279%; width: 3.495%; height: 7.683%; }
-.lamp-090 { left: 94.102%; top: 40.163%; width: 3.605%; height: 7.800%; }
-.lamp-091 { left: 22.338%; top: 43.772%; width: 0.546%; height: 1.281%; }
-.lamp-092 { left: 57.073%; top: 43.423%; width: 0.546%; height: 1.164%; }
-.lamp-093 { left: 58.274%; top: 45.052%; width: 2.185%; height: 4.773%; }
-.lamp-094 { left: 60.623%; top: 44.121%; width: 0.765%; height: 6.170%; }
-.lamp-095 { left: 67.886%; top: 44.005%; width: 1.038%; height: 2.328%; }
-.lamp-096 { left: 69.361%; top: 44.237%; width: 1.584%; height: 2.212%; }
-.lamp-097 { left: 46.095%; top: 45.518%; width: 2.239%; height: 4.889%; }
-.lamp-098 { left: 49.700%; top: 45.518%; width: 2.239%; height: 5.471%; }
-.lamp-099 { left: 53.304%; top: 45.518%; width: 3.550%; height: 4.540%; }
-.lamp-100 { left: 61.770%; top: 45.402%; width: 3.605%; height: 4.889%; }
-.lamp-101 { left: 6.008%; top: 49.942%; width: 2.512%; height: 5.937%; }
-.lamp-102 { left: 20.371%; top: 49.942%; width: 4.315%; height: 5.937%; }
-.lamp-103 { left: 67.886%; top: 47.963%; width: 1.038%; height: 2.328%; }
-.lamp-104 { left: 1.912%; top: 50.058%; width: 2.512%; height: 5.821%; }
-.lamp-105 { left: 10.104%; top: 50.291%; width: 4.260%; height: 5.471%; }
-.lamp-106 { left: 15.893%; top: 50.291%; width: 2.949%; height: 5.821%; }
-.lamp-107 { left: 67.886%; top: 51.804%; width: 1.038%; height: 2.445%; }
-.lamp-108 { left: 69.525%; top: 51.921%; width: 1.584%; height: 2.212%; }
-.lamp-109 { left: 72.365%; top: 51.222%; width: 0.765%; height: 6.054%; }
-.lamp-110 { left: 7.646%; top: 53.434%; width: 0.546%; height: 1.281%; }
-.lamp-111 { left: 46.204%; top: 54.133%; width: 2.185%; height: 5.006%; }
-.lamp-112 { left: 49.700%; top: 54.249%; width: 2.185%; height: 5.239%; }
-.lamp-113 { left: 53.413%; top: 54.133%; width: 3.441%; height: 4.657%; }
-.lamp-114 { left: 58.274%; top: 53.551%; width: 2.239%; height: 5.471%; }
-.lamp-115 { left: 61.879%; top: 54.133%; width: 3.495%; height: 5.006%; }
-.lamp-116 { left: 75.587%; top: 53.783%; width: 0.710%; height: 6.985%; }
-.lamp-117 { left: 88.149%; top: 54.482%; width: 3.659%; height: 7.800%; }
-.lamp-118 { left: 94.047%; top: 54.482%; width: 3.659%; height: 7.800%; }
-.lamp-119 { left: 68.105%; top: 56.461%; width: 0.546%; height: 1.281%; }
-.lamp-120 { left: 69.416%; top: 55.646%; width: 1.748%; height: 2.561%; }
-.lamp-121 { left: 1.912%; top: 60.768%; width: 2.458%; height: 6.054%; }
-.lamp-122 { left: 6.008%; top: 61.001%; width: 2.567%; height: 6.054%; }
-.lamp-123 { left: 10.104%; top: 60.652%; width: 4.369%; height: 5.937%; }
-.lamp-124 { left: 15.948%; top: 61.001%; width: 2.949%; height: 5.821%; }
-.lamp-125 { left: 20.426%; top: 61.001%; width: 4.096%; height: 6.170%; }
-.lamp-126 { left: 67.832%; top: 59.953%; width: 1.038%; height: 2.212%; }
-.lamp-127 { left: 46.204%; top: 62.864%; width: 2.185%; height: 5.122%; }
-.lamp-128 { left: 49.809%; top: 62.864%; width: 2.185%; height: 4.540%; }
-.lamp-129 { left: 53.304%; top: 62.515%; width: 3.605%; height: 4.889%; }
-.lamp-130 { left: 67.941%; top: 63.795%; width: 0.928%; height: 2.095%; }
-.lamp-131 { left: 69.470%; top: 63.795%; width: 1.584%; height: 2.212%; }
-.lamp-132 { left: 72.529%; top: 62.515%; width: 0.655%; height: 7.334%; }
-.lamp-133 { left: 73.348%; top: 63.446%; width: 0.655%; height: 7.683%; }
-.lamp-134 { left: 70.344%; top: 66.123%; width: 0.710%; height: 1.630%; }
-.lamp-135 { left: 67.886%; top: 67.753%; width: 0.983%; height: 2.212%; }
-.lamp-136 { left: 69.470%; top: 67.870%; width: 1.365%; height: 1.979%; }
-.lamp-137 { left: 75.478%; top: 67.171%; width: 0.819%; height: 8.265%; }
-.lamp-138 { left: 88.258%; top: 68.568%; width: 3.550%; height: 7.567%; }
-.lamp-139 { left: 94.102%; top: 68.685%; width: 3.605%; height: 7.800%; }
-.lamp-140 { left: 6.062%; top: 71.246%; width: 2.403%; height: 5.821%; }
-.lamp-141 { left: 10.104%; top: 71.711%; width: 4.315%; height: 6.519%; }
-.lamp-142 { left: 16.111%; top: 71.711%; width: 2.567%; height: 5.588%; }
-.lamp-143 { left: 20.371%; top: 71.828%; width: 4.260%; height: 5.821%; }
-.lamp-144 { left: 46.150%; top: 71.362%; width: 2.239%; height: 5.471%; }
-.lamp-145 { left: 49.809%; top: 71.595%; width: 2.185%; height: 4.889%; }
-.lamp-146 { left: 61.988%; top: 71.711%; width: 3.495%; height: 4.773%; }
-.lamp-147 { left: 67.886%; top: 71.595%; width: 0.983%; height: 2.212%; }
-.lamp-148 { left: 69.525%; top: 71.478%; width: 1.693%; height: 2.445%; }
-.lamp-149 { left: 72.529%; top: 73.690%; width: 0.819%; height: 8.265%; }
-.lamp-150 { left: 1.912%; top: 82.072%; width: 2.622%; height: 5.937%; }
-.lamp-151 { left: 6.008%; top: 82.072%; width: 2.676%; height: 5.821%; }
-.lamp-152 { left: 46.259%; top: 80.442%; width: 2.185%; height: 5.355%; }
-.lamp-153 { left: 49.809%; top: 80.559%; width: 2.130%; height: 5.006%; }
-.lamp-154 { left: 88.367%; top: 82.771%; width: 3.605%; height: 7.683%; }
-.lamp-155 { left: 94.102%; top: 82.771%; width: 3.605%; height: 7.683%; }
-.lamp-156 { left: 46.259%; top: 89.173%; width: 2.130%; height: 4.657%; }
-.lamp-157 { left: 49.863%; top: 89.290%; width: 2.130%; height: 4.773%; }
-.lamp-158 { left: 53.413%; top: 89.173%; width: 3.495%; height: 4.773%; }
-.lamp-159 { left: 58.329%; top: 89.290%; width: 2.185%; height: 4.540%; }
-.lamp-160 { left: 61.933%; top: 89.173%; width: 3.550%; height: 5.006%; }
-.lamp-161 { left: 1.966%; top: 92.433%; width: 2.458%; height: 6.054%; }
-.lamp-162 { left: 6.117%; top: 92.433%; width: 2.458%; height: 6.054%; }
-.lamp-163 { left: 10.104%; top: 92.317%; width: 4.369%; height: 6.170%; }
-.lamp-164 { left: 15.838%; top: 92.899%; width: 2.840%; height: 5.821%; }
-.lamp-165 { left: 20.426%; top: 93.015%; width: 4.205%; height: 5.704%; }
-.lamp-166 { left: 47.897%; top: 92.084%; width: 0.546%; height: 1.281%; }
-.lamp-167 { left: 64.227%; top: 96.042%; width: 0.492%; height: 1.281%; }
-.lamp-168 { left: 88.367%; top: 95.227%; width: 3.441%; height: 4.657%; }
-.lamp-169 { left: 94.102%; top: 95.111%; width: 3.441%; height: 4.657%; }
-.lamp-170 { left: 11.305%; top: 98.719%; width: 0.492%; height: 1.281%; }
 
 /* ---------- 2 и 5. Бегущие строки и окна ---------- */
 .windows {

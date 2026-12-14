@@ -6,7 +6,8 @@
 .poster {
   --ignition: linear(0, .92 22%, .53 43%, 1);
 }
-.lamp { transition: opacity 1.4s ease; }
+/* Послеобраз: свет медленно растворяется после ухода курсора. */
+.lamp { transition: opacity 3.8s cubic-bezier(.16, .65, .35, 1); }
 @media (hover: hover) and (pointer: fine) {
   .lamp { cursor: pointer; }
   .lamp:hover {

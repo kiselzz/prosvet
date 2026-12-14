@@ -108,7 +108,7 @@
 }
 
 #camera-toggle:checked ~ .poster .camera__photo img {
-  animation: camera-focus 1.25s ease-in-out;
+  animation: camera-shot-focus 1.45s ease-in-out;
 }
 
 /* Радиокнопки перед .poster: обычный CSS-селектор соседей работает без :has(). */
@@ -150,15 +150,56 @@
 }
 
 #camera-return:checked ~ .poster .camera__photo img {
-  animation: camera-focus-return 1.25s ease-in-out;
+  animation: camera-focus-return 1.45s ease-in-out;
 }
 @keyframes camera-focus-return {
   0%, 100% { filter: blur(0); }
-  32%, 43% { filter: blur(clamp(5px, 1.1cqw, 22px)); }
+  15%, 82% { filter: blur(clamp(5px, 1.1cqw, 22px)); }
 }
 #camera-return:checked ~ .poster .camera__photo .camera__lit {
   opacity: 0;
   transition: opacity .42s ease .22s;
+}
+
+/* Квадрат послеобраза совпадает с центральной кнопкой камеры. */
+.camera__afterimage {
+  position: absolute;
+  left: 50.5%;
+  top: 50.8%;
+  width: 24.25%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  background: #fff3ac;
+  filter: blur(clamp(2px, .45cqw, 8px));
+  opacity: 0;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #camera-toggle:checked ~ .poster .camera__afterimage {
+    animation: camera-afterimage-shot .86s ease-out .24s;
+  }
+  #camera-return:checked ~ .poster .camera__afterimage {
+    animation: camera-afterimage-return .86s ease-out .24s;
+  }
+}
+@keyframes camera-afterimage-shot {
+  0% { opacity: 0; }
+  12% { opacity: .8; }
+  38% { opacity: .55; }
+  100% { opacity: 0; }
+}
+@keyframes camera-afterimage-return {
+  0% { opacity: 0; }
+  12% { opacity: .8; }
+  38% { opacity: .55; }
+  100% { opacity: 0; }
+}
+
+/* Резкость возвращается после отпечатка; анимация дома не изменяется. */
+@keyframes camera-shot-focus {
+  0%, 100% { filter: blur(0); }
+  15%, 82% { filter: blur(clamp(5px, 1.1cqw, 22px)); }
 }
 
 /* Один короткий световой импульс, без повторного мерцания и без захвата кликов. */
@@ -233,8 +274,18 @@
   52%, 57% { transform: translateX(var(--wind)); }
 }
 
+/* Свет оставляет след на кадрах, но сама плёнка движется как раньше. */
+.film__cell .film__light {
+  transition: opacity 2s cubic-bezier(.42,0,.58,1);
+}
 @media (hover: hover) and (pointer: fine) {
-  .film__cell:hover .film__light { opacity: 1; }
+  .film__cell:hover .film__light {
+    opacity: 1;
+    transition: opacity .12s ease-out;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .film__cell .film__light { transition-duration: .12s !important; }
 }
 
 @media (hover: hover) {
@@ -338,6 +389,18 @@
   transition: clip-path .75s cubic-bezier(.35,0,.2,1);
 }
 
+/* Короткий механический вздрог существующей векторной диафрагмы перед нажатием. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  #erase-on:not(:checked) ~ .erase:hover .iris__ring {
+    animation: aperture-nudge .22s steps(1, end) 1;
+  }
+}
+@keyframes aperture-nudge {
+  0%, 100% { transform: rotate(0deg); }
+  30% { transform: rotate(-7deg); }
+  75% { transform: rotate(0deg); }
+}
+
 #erase-on:checked ~ .erase .iris__ring {
   transform: rotate(-24deg);
 }
@@ -412,7 +475,7 @@
 
 /* На сенсорном экране временный свет держится только во время касания. */
 @media (hover: none), (pointer: coarse) {
-  .lamp, .window__yellow, .film__cell .film__light, .shutter__yellow,
+  .lamp, .window__yellow, .shutter__yellow,
   .memory__mark::after, .erase, .house__lit { transition-duration: .28s; }
   .lamp:active, .window:active .window__yellow, .film__cell:active .film__light,
   .camera__shutter:active .shutter__yellow, .memory__mark:active::after {

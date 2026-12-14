@@ -206,6 +206,8 @@
 /* Кончик ленты остаётся у катушки. */
 .film__track {
   animation: wind-film 15s ease-in-out infinite;
+  animation-timeline: auto; /* Только время, не прокрутка. */
+  animation-range: normal;
 }
 
 .film--2 .film__track {
@@ -425,7 +427,7 @@
       view-timeline-name: --prosvet-hero;
       view-timeline-axis: block;
     }
-    .poster > :is(.windows, .camera, .films, .memory, .final) {
+    .poster > :is(.windows, .camera, .memory, .final) {
       animation: prosvet-reveal 1ms ease-out both;
       animation-timeline: view();
       animation-range: entry 0% entry 60%;

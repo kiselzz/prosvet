@@ -458,7 +458,7 @@ body {
   width: 33.536%;
 }
 
-/* Фото фасада просвечивает через вырезы в SVG. */
+/* Через вырезы в SVG виден фон плаката. */
 .erase,
 .erase__back {
   grid-column: 2;
@@ -471,7 +471,6 @@ body {
 
 .erase {
   position: relative;
-  background: #000 url("../images/memory-facade.jpg") center / cover no-repeat;
 }
 
 /* Лежит поверх кнопки и скрыта, пока воспоминание не стёрто */

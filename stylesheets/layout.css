@@ -265,19 +265,21 @@ body {
 .reel--2 { left: 86.391%; top: 46.873%; width: 11.296%; }
 
 /* ---------- 6. Стирание воспоминаний ---------- */
-/* Сетка в процентах от макета 1440 x 601 */
+/* Общие поля и интервалы. Высота равна видимому контуру рамки справа. */
 .memory {
   position: relative;
   display: grid;
-  grid-template-columns: 29fr 655fr 44fr 697fr 15fr;
-  grid-template-rows: 1fr 300fr 59fr 204fr 37fr;
-  aspect-ratio: 1440 / 601;
+  grid-template-columns: 46fr 48fr;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 2cqw;
+  margin: 0 2cqw 2cqw;
+  height: calc(48cqw * 558.13 / 683.48);
 }
 
 .memory__facade {
   position: relative;
-  grid-column: 2;
-  grid-row: 2;
+  grid-column: 1;
+  grid-row: 1;
   overflow: hidden;
   container-type: size;
 }
@@ -304,18 +306,18 @@ body {
 
 .memory__logo {
   position: absolute;
-  left: 1.069%;
-  top: 8.99%;
+  left: 2cqw;
+  top: 50%;
+  transform: translateY(-50%);
   width: 33.536%;
 }
 
 /* Векторная диафрагма с шестью лепестками. */
 .erase,
 .erase__back {
-  grid-column: 2;
-  grid-row: 4;
-  width: 91.7%;
-  margin-left: 4.147%;
+  grid-column: 1;
+  grid-row: 2;
+  width: 100%;
   aspect-ratio: 600.68 / 203.71;
   cursor: pointer;
 }
@@ -342,25 +344,24 @@ body {
 .erase__text {
   position: absolute;
   left: 32.8%;
-  top: 10.3%;
+  top: 50%;
+  transform: translateY(-50%);
   width: 62.1%;
 }
 
 /* Правая фигурная рамка с фото */
 .memory__frame-box {
   position: relative;
-  grid-column: 4;
+  grid-column: 2;
   grid-row: 1 / -1;
+  aspect-ratio: 683.48 / 558.13;
+  width: 100%;
   align-self: start;
-  aspect-ratio: 697 / 595;
 }
 
 .memory__photo {
   position: absolute;
-  left: 2.737%;
-  top: 5.758%;
-  width: 95.908%;
-  height: 91.284%;
+  inset: 1.344% 1.097%;
   /* фото обрезано по форме рамки */
   clip-path: polygon(25.15% 17.41%, 0% 17.41%, 0% 76.32%, 17.36% 90.77%, 14.18% 100%, 77.6% 100%, 72.89% 90.52%, 100% 84.52%, 100% 19.42%, 69.74% 17.37%, 71.04% 0%, 27.7% 0%);
 }
@@ -392,20 +393,23 @@ body {
   opacity: 0;
 }
 
+/* Поля исходного SVG — 11.58 слева и 26.76 сверху. */
 .memory__frame {
   position: absolute;
-  left: 0;
-  top: 0;
-  width: 100%;
+  left: -1.6943%;
+  top: -4.7946%;
+  width: 101.9782%;
+  max-width: none;
   pointer-events: none;
 }
 
 .memory__mark {
   cursor: pointer;
   position: absolute;
-  left: 34.63%;
-  top: 39.877%;
-  width: 27.512%;
+  left: 47.15%;
+  top: 54.41%;
+  transform: translate(-50%, -50%);
+  width: 28.057%;
 }
 
 .memory__mark img { width: 100%; }

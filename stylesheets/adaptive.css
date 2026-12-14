@@ -5,20 +5,16 @@
 @media (max-width: 1023px) {
   /* Блок стирания воспоминаний: кнопка сверху, под ней две фотографии рядом */
   .memory {
-    grid-template-columns: 48.5fr 51.5fr;
+    grid-template-columns: 1fr 1fr;
     grid-template-rows: auto auto;
-    column-gap: 2cqw;
-    row-gap: 3cqw;
-    aspect-ratio: auto;
-    padding: 0 2cqw 3cqw;
+    height: auto;
   }
 
   .erase,
   .erase__back {
     grid-column: 1 / -1;
     grid-row: 1;
-    width: 80%;
-    margin: 0 auto;
+    width: 100%;
   }
 
   .memory__facade {
@@ -29,14 +25,14 @@
   .memory__frame-box {
     grid-column: 2;
     grid-row: 2;
-    align-self: stretch;
+    align-self: start;
   }
 
   /* Логотип на фасаде крупнее — как в макете планшета и телефона */
   .memory__logo {
-    left: 10%;
-    top: 11%;
-    width: 78%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 68%;
   }
 }
 
@@ -76,13 +72,8 @@
     width: 100%;
   }
 
-  .erase,
-  .erase__back {
-    width: 88%;
-  }
-
   .memory {
-    padding: 0 4cqw 4cqw;
-    column-gap: 3cqw;
+    margin: 0 4cqw 4cqw;
+    gap: 4cqw;
   }
 }

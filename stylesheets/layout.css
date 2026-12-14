@@ -65,13 +65,14 @@ body {
   padding-block: var(--ticker-gap);
 }
 
-/* Учитываем пустые поля до верхнего края камеры и после нижней катушки. */
-#windows-1 {
-  padding-bottom: calc(var(--ticker-gap) - 0.839cqw);
+/* Считаем от видимого края корпуса камеры и нижней катушки.
+   Поля внутри рисунков уже занимают часть отступа. */
+.windows + .camera {
+  margin-top: -1.69cqw;
 }
 
-#windows-2 {
-  padding-top: max(0px, calc(var(--ticker-gap) - 1.25cqw));
+.films + .windows {
+  margin-top: -1.247cqw;
 }
 
 .marquee {

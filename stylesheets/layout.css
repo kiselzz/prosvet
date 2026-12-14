@@ -5,6 +5,10 @@
 /* ---------- Общее ---------- */
 body {
   background-color: #000000;
+  /* Статичное монохромное зерно (4%) только на фоне, под всеми фотографиями и текстом. */
+  background-image: url("../images/film-grain-4.svg");
+  background-repeat: repeat;
+  background-size: 128px 128px;
   color: #ffffff;
 }
 

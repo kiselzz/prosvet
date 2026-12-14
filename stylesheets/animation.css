@@ -329,3 +329,41 @@
   .lamp, .window__yellow, .house__lit { transition-duration: .12s !important; }
   #house-toggle:checked ~ .memory__photo .house__lit { transition-delay: 0s; }
 }
+
+
+/* ---------- Проявление при прокрутке: только CSS ---------- */
+/* Без поддержки view() или при уменьшенном движении блоки видны сразу. */
+@supports (animation-timeline: view()) and (animation-range: entry 0% entry 75%) {
+  @media (prefers-reduced-motion: no-preference) {
+    .poster > :is(.windows, .camera, .films, .memory, .final) {
+      animation: prosvet-reveal 1ms ease-out both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 75%;
+    }
+    .hero__logo {
+      animation: prosvet-logo-drift 1ms linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+  }
+}
+
+@keyframes prosvet-reveal {
+  from { opacity: .76; translate: 0 8px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes prosvet-logo-drift {
+  from { translate: 0 0; }
+  to { translate: 0 -12px; }
+}
+
+/* Точка в цвет света; рука сохраняется на интерактивных элементах. */
+@media (hover: hover) and (pointer: fine) {
+  .poster {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='4.5' fill='%23fff3ac' stroke='%23000000' stroke-width='1'/%3E%3C/svg%3E") 8 8, auto;
+  }
+  .lamp, .window, .film__cell, .camera__shutter,
+  .erase, .erase__back, .memory__mark {
+    cursor: pointer;
+  }
+}

@@ -15,6 +15,22 @@
   }
 }
 
+/* Однократная подсказка. Свет от курсора сохраняется после затухания. */
+@media (prefers-reduced-motion: no-preference) {
+  .lamp--intro {
+    animation: first-light 1.85s ease-in-out var(--start) 1;
+    animation-composition: add;
+  }
+}
+@keyframes first-light {
+  0%, 100% { opacity: 0; }
+  12%, 59% { opacity: 1; }
+}
+@media (hover: hover) and (pointer: fine) {
+  .lamp--intro:hover { opacity: 1 !important; }
+}
+.lamp--intro:active { opacity: 1 !important; }
+
 /* ---------- 2 и 5. Бегущие строки ---------- */
 /* Сдвигаем дорожку ровно на одну группу (50%) — шов не виден */
 .marquee--left .marquee__track {
@@ -278,10 +294,12 @@
 }
 
 /* Фокус с клавиатуры для кнопок-label */
-.toggle:focus-visible ~ .camera__shutter,
-.toggle:focus-visible ~ .erase {
+#camera-toggle:focus-visible ~ .camera__shutter,
+#erase-on:focus-visible ~ .erase,
+#erase-off:focus-visible ~ .erase {
   outline: 3px solid #fff3ac;
-  outline-offset: 4px;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 8px #000;
 }
 
 /* Если у человека включено «уменьшить движение» — останавливаем бегущие строки и плёнки */

@@ -16,7 +16,7 @@
   <link rel="preload" as="image" href="images/hero-dark.webp" fetchpriority="high">
   <link rel="preload" as="image" href="images/hero-lit.webp" fetchpriority="high">
   <link rel="stylesheet" href="stylesheets/style.css?v=flash18">
-  <link rel="stylesheet" href="stylesheets/animation.css?v=iris29">
+  <link rel="stylesheet" href="stylesheets/animation.css?v=caption30">
   <style>
     /* Согнутая фотография: освещённый кадр доступен только после клика.
        visibility не позволяет старому правилу :hover показать его из кеша. */
@@ -479,9 +479,105 @@
 
   <!-- 7. Финал: окна гаснут -->
   <section class="final">
-    <object class="final__image" data="images/final.svg?v=focus13" type="image/svg+xml" aria-label="В окнах гаснет свет, но память остаётся">
-      В окнах гаснет свет, но память остаётся
-    </object>
+    <svg class="final__image" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 507" role="img" aria-labelledby="prosvet-final-caption">
+      <title id="prosvet-final-caption">В окнах гаснет свет, но память остаётся</title>
+      <style>
+        .final__image { background: #000 url("images/film-grain-4.svg") repeat; background-size: 128px 128px; }
+        .final__image .light { fill: #fff3ac; animation: prosvet-final-window-fade 3s ease var(--delay) forwards; }
+        @keyframes prosvet-final-window-fade { to { fill: #000; } }
+        @media (hover: hover) and (pointer: fine) {
+          .final__image { cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2228%22%20height%3D%2228%22%20viewBox%3D%220%200%2028%2028%22%3E%3Cpath%20d%3D%22M5%2011V5H11%20M17%205H23V11%20M23%2017V23H17%20M11%2023H5V17%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%223.5%22%20stroke-linejoin%3D%22miter%22%2F%3E%3Cpath%20d%3D%22M5%2011V5H11%20M17%205H23V11%20M23%2017V23H17%20M11%2023H5V17%22%20fill%3D%22none%22%20stroke%3D%22%23fff3ac%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22miter%22%2F%3E%3Ccircle%20cx%3D%2214%22%20cy%3D%2214%22%20r%3D%221.4%22%20fill%3D%22%23fff3ac%22%20stroke%3D%22%23000%22%20stroke-width%3D%220.7%22%2F%3E%3C%2Fsvg%3E") 14 14, auto; }
+          .final__image .light { cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2228%22%20height%3D%2228%22%20viewBox%3D%220%200%2028%2028%22%3E%3Cpath%20d%3D%22M3%2010V3H10%20M18%203H25V10%20M25%2018V25H18%20M10%2025H3V18%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%223.5%22%20stroke-linejoin%3D%22miter%22%2F%3E%3Cpath%20d%3D%22M3%2010V3H10%20M18%203H25V10%20M25%2018V25H18%20M10%2025H3V18%22%20fill%3D%22none%22%20stroke%3D%22%23fff3ac%22%20stroke-width%3D%222.2%22%20stroke-linejoin%3D%22miter%22%2F%3E%3Ccircle%20cx%3D%2214%22%20cy%3D%2214%22%20r%3D%224%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%223%22%2F%3E%3Ccircle%20cx%3D%2214%22%20cy%3D%2214%22%20r%3D%224%22%20fill%3D%22none%22%20stroke%3D%22%23fff3ac%22%20stroke-width%3D%221.5%22%2F%3E%3Ccircle%20cx%3D%2214%22%20cy%3D%2214%22%20r%3D%221.8%22%20fill%3D%22%23fff3ac%22%20stroke%3D%22%23000%22%20stroke-width%3D%220.7%22%2F%3E%3C%2Fsvg%3E") 14 14, pointer; }
+          .final__image .light:hover { animation: none; }
+        }
+        @media (hover: none), (pointer: coarse) {
+          .final__image .light:active { fill: #fff3ac !important; }
+        }
+      </style>
+      <defs>
+        <path id="letter-в" d="M0 0H18L23 5V10L20 13L23 16V21L18 26H0ZM5 5V10.5H16L18 9V7L16 5ZM5 15.5V21H16L18 19V17L16 15.5Z"/>
+        <path id="letter-о" d="M6 0H17L24 7V19L17 26H6L0 20V6ZM8 5L5 8V18L8 21H15L19 17V9L15 5Z"/>
+        <path id="letter-к" d="M0 0H5V10H8L19 -1L23 3L13 13L24 23L20 27L8 15H5V26H0Z"/>
+        <path id="letter-н" d="M0 0H5V10H18V0H23V26H18V15H5V26H0Z"/>
+        <path id="letter-а" d="M4 0H18L23 5V26H5L0 21V16L6 10H18V7L16 5H4ZM8 15L5 18V19L7 21H18V15Z"/>
+        <path id="letter-х" d="M0 3L4 -1L12 8.5L20 -1L24 3L15.5 13L24 23L20 27L12 17L4 27L0 23L8.5 13Z"/>
+        <path id="letter-г" d="M0 0H21V5H5V26H0Z"/>
+        <path id="letter-с" d="M6 0H17L23 6L20 9H18L15 5H8L5 8V18L8 21H15L19 17H23V20L17 26H6L0 20V6Z"/>
+        <path id="letter-е" d="M6 0H17L23 6V12L19 15H5V18L8 21H18L21 23L18 26H6L0 20V6ZM5 10H18V8L15 5H8L5 8Z"/>
+        <path id="letter-т" d="M0 0H24V5H14.5V26H9.5V5H0Z"/>
+        <path id="letter-п" d="M0 0H23V26H18V5H5V26H0Z"/>
+        <path id="letter-м" d="M0 0H4L12 9L20 0H24V26H19V10L12 18L5 10V26H0Z"/>
+        <path id="letter-я" d="M6 0H23V26H18V16H15L5 26H0V24L8 16H5L0 11V6ZM7 5L5 7V9L7 11H18V5Z"/>
+        <path id="letter-ь" d="M0 0H5V8H17L24 15V20L18 26H0ZM5 13V21H16L19 18V16L16 13Z"/>
+      </defs>
+      <rect width="1440" height="507" fill="transparent"/>
+      <g fill="#fff" fill-rule="evenodd">
+        <!-- Сложенные углы -->
+        <path d="M25 75L72 18L78 20L80 27L179 29L635 27L655 95L653 169L595 218L528 216L296 217L64 221L26 161ZM33 82L33 158L36 163L96 185L76 212L297 208L527 207L583 209L567 177L645 163L647 103L604 68L626 36L579 38L180 37L82 35L92 65ZM35 76L85 61L74 28ZM612 67L647 95L631 39ZM40 170L67 214L88 188ZM575 182L591 211L641 169Z"/>
+        <g class="final__line final__line--1" transform="translate(0 81.8) skewY(-.14)">
+          <use href="#letter-в" x="82"/>
+          <use href="#letter-о" x="137"/>
+          <use href="#letter-к" x="166"/>
+          <use href="#letter-н" x="194"/>
+          <use href="#letter-а" x="223"/>
+          <use href="#letter-х" x="251"/>
+          <use href="#letter-г" x="302"/>
+          <use href="#letter-а" x="327"/>
+          <use href="#letter-с" x="354"/>
+          <use href="#letter-н" x="382"/>
+          <use href="#letter-е" x="410"/>
+          <use href="#letter-т" x="438"/>
+          <use href="#letter-с" x="487"/>
+          <use href="#letter-в" x="516"/>
+          <use href="#letter-е" x="544"/>
+          <use href="#letter-т" x="573"/>
+        </g>
+        <g class="final__line final__line--2" transform="translate(0 128) skewY(-.14)">
+          <use href="#letter-н" x="82"/>
+          <use href="#letter-о" x="112"/>
+          <use href="#letter-п" x="165"/>
+          <use href="#letter-а" x="194"/>
+          <use href="#letter-м" x="222"/>
+          <use href="#letter-я" x="251"/>
+          <use href="#letter-т" x="279"/>
+          <use href="#letter-ь" x="309"/>
+          <use href="#letter-о" x="361"/>
+          <use href="#letter-с" x="390"/>
+          <use href="#letter-т" x="419"/>
+          <use href="#letter-а" x="449"/>
+          <use href="#letter-е" x="477"/>
+          <use href="#letter-т" x="506"/>
+          <use href="#letter-с" x="535"/>
+          <use href="#letter-я" x="565"/>
+        </g>
+        <!-- Антенны -->
+        <path fill-rule="nonzero" d="M142 339V285H148V337ZM126 294L161 291V297L126 300ZM126 309L161 306V312L126 315Z
+        M486 337V286H492V337ZM469 295L504 292V298L469 301ZM470 309L505 306V312L470 315Z
+        M649 273V218H655V272ZM634 226L671 223V229L634 232ZM633 245L670 240V246L633 251Z
+        M1126 190V132H1132V189ZM1111 141L1147 137V143L1111 147ZM1110 159L1147 153V159L1110 165Z
+        M1325 161V97H1331V161ZM1309 105L1349 102V108L1309 112ZM1307 126L1348 120V126L1307 133Z"/>
+        <!-- Крыши -->
+        <path d="M39 413L39 342L143 333L165 337V329H182V340L244 337L245 369L322 362V377L403 370V339L518 331V322H535V332L552 330L553 282L701 265V249H723V271L825 254L826 204L939 192V179H974V164L992 163V181L1012 179V201L1228 173V150L1250 149V170L1383 148L1435 167L1437 449L1421 433L1418 206L1343 213L1344 250L1414 246V278L1307 282V322L1414 321V346L1344 350L1345 388L1414 385V411L1376 404L1348 418L1309 421V437L1299 439L1298 192L1379 181L1418 196V186L1380 170L1294 182V187L1230 194L1173 197L1112 205V452L1096 453L1095 438H1086L1071 420L1025 421L1013 438L1014 302L1015 230L1095 218V209L1010 221V204L841 223V270L714 290V282L566 298V345L424 356V382L292 393V382L233 383V354H173L142 348L51 358L50 414Z
+        M1307 217L1335 214L1336 250L1307 251ZM1308 352L1336 351L1337 387L1308 388Z
+        M1023 242L1095 234V267L1023 274ZM1021 302L1095 296V332L1021 337ZM1021 366L1095 361V401L1021 403Z"/>
+        <!-- Фасады, деревья и нижний край -->
+        <path d="M0 431L12 422L18 420L46 424L53 439L46 456L70 448L82 458L85 473L101 469L113 482L114 493H126V483L114 469L111 432H75V439L61 438V366L142 357L173 363H223V489H234L233 391H285L286 401L416 391V468L407 478L405 490H419L421 479L434 469L448 473L450 460L456 451H473L484 438L491 430L525 435L532 450L526 468L552 460L562 466L563 473L573 481L574 493H586L585 483L577 474L575 307L706 291V461L695 469L693 486L705 487L707 476L717 469L732 468L729 457L739 439L754 438L762 431L781 434L789 446L787 461L809 454L819 463L826 481L843 476L852 487L851 232L1004 213L1005 439L988 443L987 433L955 432L953 472L948 478L946 490H964V478L977 467L992 471L993 457L1000 450L1017 455L1026 436L1032 431L1063 430L1074 440L1084 451L1082 471L1111 463L1128 481V493H1141V481L1122 461L1121 214L1177 207L1230 204L1286 198L1288 453L1267 459L1255 489H1268L1270 478L1283 465L1298 468L1306 447L1328 446L1332 455L1349 460L1351 443L1359 424L1376 414L1390 418L1403 427L1402 446L1418 442L1429 455L1428 471H1440V507H0Z
+        M75 381L111 380V411H75ZM164 380H199L198 411H164ZM164 433L198 432V465L164 464Z
+        M266 421L296 420V452H266ZM598 323L626 322V354L598 355ZM646 319L688 315L689 351L646 353ZM598 378L626 377V411H598ZM646 378L688 376L689 413L646 414ZM598 437L626 438V472L598 471ZM646 439L689 438V476H646Z
+        M875 246L910 243V276L875 278ZM956 243L985 240V273L955 275ZM876 307L910 306V339L876 341ZM955 306L987 304V337L955 339ZM878 367H910V402H878ZM955 368L987 367V401L955 402ZM878 432L910 433V468H878Z
+        M1147 234L1184 231V266L1147 268ZM1223 231L1257 229V263L1223 266ZM1147 298L1184 296V331L1147 333ZM1223 296L1258 295V329L1223 331ZM1224 360H1258V395L1224 396ZM1148 428H1184V466L1148 465ZM1224 428H1258V466L1224 465Z"/>
+        <path d="M715 299L839 280L840 462L833 461L820 443L800 444L791 425L763 421L731 433L725 457L716 458Z
+        M723 318L770 316V348L723 350ZM723 375H770V408H723ZM790 376L823 374V406L790 408Z"/>
+        <path d="M425 365L565 353L566 453L544 448L536 424L484 420L470 438L447 441L440 461H425Z M441 378L476 377V408H441ZM502 378L536 377V408H502Z"/>
+      </g>
+      <g>
+        <path class="light" style="--delay:2s" d="M1379 285L1413 284V317L1379 318Z"/>
+        <path class="light" style="--delay:3.5s" d="M790 318L823 317V349H790Z"/>
+        <path class="light" style="--delay:5s" d="M1147 361L1184 360V395L1147 396Z"/>
+        <path class="light" style="--delay:6.5s" d="M321 420H349V453L321 452Z"/>
+        <path fill="#fff3ac" d="M371 420H399V453L371 452Z"/>
+      </g>
+    </svg>
   </section>
 
 </main>

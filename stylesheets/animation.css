@@ -60,16 +60,29 @@
   to   { transform: translateX(0); }
 }
 
-/* ---------- 2 и 5. Окна: белый -> жёлтый ---------- */
+/* ---------- 2 и 5. Окна: индивидуальный ритм персонажей ---------- */
+/* Один и тот же персонаж сохраняет свой характер в обоих рядах. */
+.window--1 { --window-on: .32s; --window-off: 2.2s; }
+.window--2 { --window-on: .48s; --window-off: 2.8s; }
+.window--3 { --window-on: .08s; --window-off: 1.7s; } /* читает */
+.window--4 { --window-on: .95s; --window-off: 3.8s; } /* курильщик */
+.window--5 { --window-on: .65s; --window-off: 2.6s; }
+.window--6 { --window-on: .21s; --window-off: 2.0s; }
+.window--7 { --window-on: .40s; --window-delay: .22s; --window-off: 3.1s; } /* шляпа */
+.window--8 { --window-on: .56s; --window-off: 3.4s; }
+
 .window__yellow {
-  transition: opacity 2.5s ease;
+  transition: opacity var(--window-off, 2.5s) ease;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .window:hover .window__yellow {
     opacity: 1;
-    transition: opacity .13s ease-out;
+    transition: opacity var(--window-on, .13s) ease-out var(--window-delay, 0s);
   }
+}
+@media (prefers-reduced-motion: reduce) {
+  .window__yellow, .window:hover .window__yellow { transition-delay: 0s; }
 }
 
 /* ---------- 3. Фотоаппарат ---------- */

@@ -3,7 +3,12 @@
   <style>
     .light { fill: #fff3ac; animation: fade 3s ease var(--delay) forwards; }
     @keyframes fade { to { fill: #000; } }
-    .light:hover { animation: none; }
+    @media (hover: hover) and (pointer: fine) {
+      .light:hover { animation: none; }
+    }
+    @media (hover: none), (pointer: coarse) {
+      .light:active { fill: #fff3ac !important; }
+    }
   </style>
   <defs>
     <path id="letter-в" d="M0 0H18L23 5V10L20 13L23 16V21L18 26H0ZM5 5V10.5H16L18 9V7L16 5ZM5 15.5V21H16L18 19V17L16 15.5Z"/>
@@ -86,6 +91,6 @@
     <path class="light" style="--delay:3.5s" d="M790 318L823 317V349H790Z"/>
     <path class="light" style="--delay:5s" d="M1147 361L1184 360V395L1147 396Z"/>
     <path class="light" style="--delay:6.5s" d="M321 420H349V453L321 452Z"/>
-    <path class="light" style="--delay:8s" d="M371 420H399V453L371 452Z"/>
+    <path fill="#fff3ac" d="M371 420H399V453L371 452Z"/>
   </g>
 </svg>

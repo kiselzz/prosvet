@@ -2,13 +2,17 @@
    Только цвет #fff3ac используется для подсветок и вспышек. */
 
 /* ---------- 1. Первый экран: окна загораются ---------- */
-.lamp {
-  transition: opacity 1.4s ease; /* свет медленно гаснет */
+/* Быстрый подъём, короткий спад и устойчивый свет. */
+.poster {
+  --ignition: linear(0, .92 22%, .53 43%, 1);
 }
-
-.lamp:hover {
-  opacity: 1;
-  transition: opacity 0.3s ease; /* свет включается быстрее */
+.lamp { transition: opacity 1.4s ease; }
+@media (hover: hover) and (pointer: fine) {
+  .lamp:hover {
+    opacity: 1;
+    transition: opacity .32s ease;
+    transition-timing-function: var(--ignition);
+  }
 }
 
 /* ---------- 2 и 5. Бегущие строки ---------- */
@@ -33,11 +37,14 @@
 
 /* ---------- 2 и 5. Окна: белый -> жёлтый ---------- */
 .window__yellow {
-  transition: opacity 0.6s ease;
+  transition: opacity 2.5s ease;
 }
 
-.window:hover .window__yellow {
-  opacity: 1;
+@media (hover: hover) and (pointer: fine) {
+  .window:hover .window__yellow {
+    opacity: 1;
+    transition: opacity .13s ease-out;
+  }
 }
 
 /* ---------- 3. Фотоаппарат ---------- */
@@ -46,8 +53,10 @@
   transition: opacity 0.5s ease;
 }
 
-.camera__shutter:hover .shutter__yellow {
-  opacity: 1;
+@media (hover: hover) and (pointer: fine) {
+  .camera__shutter:hover .shutter__yellow {
+    opacity: 1;
+  }
 }
 
 /* Смена кадров в момент расфокусировки. */
@@ -102,7 +111,9 @@
   52%, 57% { transform: translateX(var(--wind)); }
 }
 
-.film__cell:is(:hover, :active) .film__light { opacity: 1; }
+@media (hover: hover) and (pointer: fine) {
+  .film__cell:hover .film__light { opacity: 1; }
+}
 
 @media (hover: hover) {
   .film__track:has(.film__cell:hover) { animation-play-state: paused; }
@@ -141,8 +152,10 @@
   transition: color 0.5s ease;
 }
 
-.erase:hover {
-  color: #fff3ac;
+@media (hover: hover) and (pointer: fine) {
+  .erase:hover {
+    color: #fff3ac;
+  }
 }
 
 /* Когда воспоминание стёрто, поверх кнопки включается вторая label */
@@ -151,8 +164,10 @@
 }
 
 /* Наведение на верхнюю label красит кнопку под ней */
-.erase__back:hover + .erase {
-  color: #fff3ac;
+@media (hover: hover) and (pointer: fine) {
+  .erase__back:hover + .erase {
+    color: #fff3ac;
+  }
 }
 
 /* Свет в окнах. Рамка и сквозной знак остаются резкими. */
@@ -167,11 +182,22 @@
   opacity: 0;
   transition: opacity .2s ease;
 }
-.memory__mark:hover::after { opacity: 1; }
+@media (hover: hover) and (pointer: fine) {
+  .memory__mark:hover::after { opacity: 1; }
+}
+/* Наведение на фотографию даёт предпросмотр. Звезда фиксирует свет. */
 .house__lit { transition: opacity .32s ease; }
+@media (hover: hover) and (pointer: fine) {
+  #house-toggle:not(:checked) ~ .memory__photo:hover .house__lit {
+    opacity: 1;
+    transition: opacity .38s ease;
+    transition-timing-function: var(--ignition);
+  }
+}
 #house-toggle:checked ~ .memory__photo .house__lit {
   opacity: 1;
   transition: opacity .42s ease .22s;
+  transition-timing-function: var(--ignition);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -264,4 +290,22 @@
   .film__track {
     animation: none;
   }
+}
+
+/* На сенсорном экране временный свет держится только во время касания. */
+@media (hover: none), (pointer: coarse) {
+  .lamp, .window__yellow, .film__cell .film__light, .shutter__yellow,
+  .memory__mark::after, .erase, .house__lit { transition-duration: .28s; }
+  .lamp:active, .window:active .window__yellow, .film__cell:active .film__light,
+  .camera__shutter:active .shutter__yellow, .memory__mark:active::after {
+    opacity: 1;
+    transition-duration: 0s;
+  }
+  .erase:active, .erase__back:active + .erase { color: #fff3ac; transition-duration: 0s; }
+  .erase, .erase__back, .memory__mark, .camera__shutter { touch-action: manipulation; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .poster { --ignition: ease; }
+  .lamp, .window__yellow, .house__lit { transition-duration: .12s !important; }
+  #house-toggle:checked ~ .memory__photo .house__lit { transition-delay: 0s; }
 }

@@ -1,5 +1,5 @@
 /* animation.css — все анимации и состояния наведения/нажатия.
-   Только цвет #fff3ac используется для подсветок и вспышек. */
+   Для подсветок — #fff3ac; для пересвета камеры — белый с тёплыми краями. */
 
 /* ---------- 1. Первый экран: окна загораются ---------- */
 /* Быстрый подъём, короткий спад и устойчивый свет. */
@@ -103,22 +103,30 @@
 #camera-toggle:checked ~ .camera__shutter--capture { display: none; }
 #camera-toggle:checked ~ .camera__shutter--return { display: block; }
 
+/* Белый пересвет начинается на снимке и переходит в общий световой импульс. */
+.camera__flash {
+  background: radial-gradient(ellipse at center, #fff 0%, #fff 38%, #fff3ac 100%);
+}
 #camera-toggle:checked ~ .camera__photo .camera__flash {
-  animation: camera-shot-light .55s ease-out .05s;
+  animation: camera-shot-light .38s linear;
 }
 #camera-return:checked ~ .camera__photo .camera__flash {
-  animation: camera-shot-light-return .55s ease-out .05s;
+  animation: camera-shot-light-return .38s linear;
 }
 
 @keyframes camera-shot-light {
   0%, 100% { opacity: 0; }
-  13% { opacity: .66; }
-  45% { opacity: .25; }
+  8% { opacity: .76; }
+  19% { opacity: .51; }
+  40% { opacity: .16; }
+  72% { opacity: .035; }
 }
 @keyframes camera-shot-light-return {
   0%, 100% { opacity: 0; }
-  13% { opacity: .66; }
-  45% { opacity: .25; }
+  8% { opacity: .76; }
+  19% { opacity: .51; }
+  40% { opacity: .16; }
+  72% { opacity: .035; }
 }
 
 #camera-return:checked ~ .camera__photo img {
@@ -133,32 +141,36 @@
   transition: opacity .42s ease .22s;
 }
 
-/* Независимый полноэкранный слой в body, вне .poster и его анимаций. */
+/* Один короткий световой импульс, без повторного мерцания и без захвата кликов. */
 .camera-screen-flash {
   position: fixed;
   inset: 0;
   z-index: 9999;
-  background: #fff3ac;
+  background: radial-gradient(ellipse at center, #fff 0%, #fff 38%, #fff9e4 74%, #fff3ac 100%);
   opacity: 0;
   pointer-events: none;
 }
 @media (prefers-reduced-motion: no-preference) {
   body:has(#camera-toggle:checked) > .camera-screen-flash {
-    animation: camera-screen-flash .65s ease-out .23s;
+    animation: camera-screen-flash .42s linear .025s;
   }
   body:has(#camera-return:checked) > .camera-screen-flash {
-    animation: camera-screen-flash-return .65s ease-out .23s;
+    animation: camera-screen-flash-return .42s linear .025s;
   }
 }
 @keyframes camera-screen-flash {
   0%, 100% { opacity: 0; }
-  8% { opacity: .58; }
-  24% { opacity: .36; }
+  8% { opacity: .80; }
+  18% { opacity: .58; }
+  37% { opacity: .19; }
+  68% { opacity: .04; }
 }
 @keyframes camera-screen-flash-return {
   0%, 100% { opacity: 0; }
-  8% { opacity: .58; }
-  24% { opacity: .36; }
+  8% { opacity: .80; }
+  18% { opacity: .58; }
+  37% { opacity: .19; }
+  68% { opacity: .04; }
 }
 
 @keyframes camera-focus {

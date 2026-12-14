@@ -15,7 +15,7 @@
   <meta property="og:image:alt" content="Чёрно-белые фасады панельных домов">
   <link rel="preload" as="image" href="images/hero-dark.webp" fetchpriority="high">
   <link rel="preload" as="image" href="images/hero-lit.webp" fetchpriority="high">
-  <link rel="stylesheet" href="stylesheets/style.css?v=afterimage16">
+  <link rel="stylesheet" href="stylesheets/style.css?v=flash17">
 </head>
 <body>
 <main class="poster">
@@ -285,15 +285,20 @@
 
   <!-- 3. Фотоаппарат: клик по квадрату (чекбокс + label) -->
   <section class="camera">
-    <input class="toggle" type="checkbox" id="camera-toggle" aria-label="Сделать снимок">
+    <input class="toggle" type="radio" name="camera-shot" id="camera-toggle" aria-label="Сделать снимок">
+    <input class="toggle" type="radio" name="camera-shot" id="camera-return" aria-label="Вернуть исходный кадр">
     <div class="camera__photo">
       <img src="images/trumpet-off.webp" alt="Музыкант играет на трубе у окна, а кот смотрит на него" width="1698" height="902" loading="lazy" decoding="async">
       <img class="camera__lit" src="images/trumpet-on.webp" alt="" width="1708" height="921" loading="lazy" decoding="async">
       <span class="camera__flash"></span>
     </div>
     <img class="camera__frame" src="images/camera-frame.svg" alt="" width="1440" height="836" loading="lazy" decoding="async">
-    <label class="camera__shutter" for="camera-toggle">
+    <label class="camera__shutter camera__shutter--capture" for="camera-toggle">
       <img class="shutter__white" src="images/shutter.svg" alt="Нажми, чтобы сделать снимок" width="295" height="295" loading="lazy" decoding="async">
+      <img class="shutter__yellow" src="images/shutter-hover.svg" alt="" width="295" height="295" loading="lazy" decoding="async">
+    </label>
+    <label class="camera__shutter camera__shutter--return" for="camera-return">
+      <img class="shutter__white" src="images/shutter.svg" alt="Нажми, чтобы вернуть исходный кадр" width="295" height="295" loading="lazy" decoding="async">
       <img class="shutter__yellow" src="images/shutter-hover.svg" alt="" width="295" height="295" loading="lazy" decoding="async">
     </label>
   </section>

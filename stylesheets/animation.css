@@ -536,3 +536,40 @@
     cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2228%22%20height%3D%2228%22%20viewBox%3D%220%200%2028%2028%22%3E%3Cpath%20d%3D%22M3%2010V3H10%20M18%203H25V10%20M25%2018V25H18%20M10%2025H3V18%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%223.5%22%20stroke-linejoin%3D%22miter%22%2F%3E%3Cpath%20d%3D%22M3%2010V3H10%20M18%203H25V10%20M25%2018V25H18%20M10%2025H3V18%22%20fill%3D%22none%22%20stroke%3D%22%23fff3ac%22%20stroke-width%3D%222.2%22%20stroke-linejoin%3D%22miter%22%2F%3E%3Ccircle%20cx%3D%2214%22%20cy%3D%2214%22%20r%3D%224%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%223%22%2F%3E%3Ccircle%20cx%3D%2214%22%20cy%3D%2214%22%20r%3D%224%22%20fill%3D%22none%22%20stroke%3D%22%23fff3ac%22%20stroke-width%3D%221.5%22%2F%3E%3Ccircle%20cx%3D%2214%22%20cy%3D%2214%22%20r%3D%221.8%22%20fill%3D%22%23fff3ac%22%20stroke%3D%22%23000%22%20stroke-width%3D%220.7%22%2F%3E%3C%2Fsvg%3E") 14 14, pointer;
   }
 }
+
+
+/* ---------- Финальная фраза: две строки проявляются по очереди ---------- */
+/* Если view-timeline не поддерживается, подпись сразу видна целиком. */
+.final__line { opacity: 1; }
+@keyframes final-line-reveal {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@supports (animation-timeline: view()) and (animation-range: entry 0% entry 100%) {
+  @media (prefers-reduced-motion: no-preference) {
+    html, body { overflow-x: clip; }
+    .poster { overflow: clip; }
+    .final { view-timeline-name: --prosvet-final; view-timeline-axis: block; }
+    .final__line {
+      animation: final-line-reveal 1ms ease-out both;
+      animation-timeline: --prosvet-final;
+    }
+    .final__line--1 { animation-range: entry 0% entry 45%; }
+    .final__line--2 { animation-range: entry 40% entry 95%; }
+  }
+}
+/* При поддержке CSS-триггеров строки проявляются по времени после входа
+   финала в экран, даже если посетитель перестал прокручивать страницу. */
+@supports (timeline-trigger: --prosvet-caption view() entry 0% exit 100%) and (animation-trigger: --prosvet-caption play-forwards) {
+  @media (prefers-reduced-motion: no-preference) {
+    .final { timeline-trigger: --prosvet-caption view() entry 0% exit 100%; }
+    .final__line {
+      animation: final-line-reveal .6s ease-out both;
+      animation-timeline: auto;
+      animation-range: normal;
+      animation-trigger: --prosvet-caption play-forwards;
+    }
+    .final__line--1 { animation-delay: .1s; }
+    .final__line--2 { animation-delay: .7s; }
+  }
+}

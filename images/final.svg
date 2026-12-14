@@ -1,6 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 507" role="img" aria-labelledby="caption">
   <title id="caption">В окнах гаснет свет, но память остаётся</title>
   <style>
+    svg { background: #000 url("film-grain-4.svg") repeat; background-size: 128px 128px; }
     .light { fill: #fff3ac; animation: fade 3s ease var(--delay) forwards; }
     @keyframes fade { to { fill: #000; } }
     @media (hover: hover) and (pointer: fine) {
@@ -28,7 +29,7 @@
     <path id="letter-я" d="M6 0H23V26H18V16H15L5 26H0V24L8 16H5L0 11V6ZM7 5L5 7V9L7 11H18V5Z"/>
     <path id="letter-ь" d="M0 0H5V8H17L24 15V20L18 26H0ZM5 13V21H16L19 18V16L16 13Z"/>
   </defs>
-  <rect width="1440" height="507" fill="#000"/>
+  <rect width="1440" height="507" fill="transparent"/>
   <g fill="#fff" fill-rule="evenodd">
     <!-- Сложенные углы -->
     <path d="M25 75L72 18L78 20L80 27L179 29L635 27L655 95L653 169L595 218L528 216L296 217L64 221L26 161ZM33 82L33 158L36 163L96 185L76 212L297 208L527 207L583 209L567 177L645 163L647 103L604 68L626 36L579 38L180 37L82 35L92 65ZM35 76L85 61L74 28ZM612 67L647 95L631 39ZM40 170L67 214L88 188ZM575 182L591 211L641 169Z"/>

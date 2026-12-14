@@ -16,7 +16,18 @@
   <link rel="preload" as="image" href="images/hero-dark.webp" fetchpriority="high">
   <link rel="preload" as="image" href="images/hero-lit.webp" fetchpriority="high">
   <link rel="stylesheet" href="stylesheets/style.css?v=flash18">
-  <link rel="stylesheet" href="stylesheets/animation.css?v=memory21">
+  <link rel="stylesheet" href="stylesheets/animation.css?v=memory22">
+  <style>
+    /* Согнутая фотография: освещённый кадр доступен только после клика.
+       visibility не позволяет старому правилу :hover показать его из кеша. */
+    #house-toggle:not(:checked) ~ .memory__photo .house__lit {
+      visibility: hidden !important;
+      opacity: 0 !important;
+    }
+    #house-toggle:checked ~ .memory__photo .house__lit {
+      visibility: visible;
+    }
+  </style>
 </head>
 <body>
 <input class="toggle camera-toggle-state" type="radio" name="camera-shot" id="camera-toggle" aria-label="Сделать снимок">

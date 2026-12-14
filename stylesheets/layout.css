@@ -393,7 +393,6 @@ body {
   width: 10.7891%;
   height: 59.9124%;
   overflow: hidden;
-  background: #fff3ac;
 }
 
 .film__cell img {
@@ -402,6 +401,15 @@ body {
   height: auto;
   filter: grayscale(1) contrast(1.09) brightness(1.035);
   transition: opacity .25s ease;
+}
+
+.film__cell .film__light {
+  width: 204%;
+  height: 204%;
+  filter: none;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .32s ease;
 }
 
 .film__strip {

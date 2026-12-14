@@ -102,7 +102,7 @@
   52%, 57% { transform: translateX(var(--wind)); }
 }
 
-.film__cell:is(:hover, :active) img { opacity: .53; }
+.film__cell:is(:hover, :active) .film__light { opacity: 1; }
 
 @media (hover: hover) {
   .film__track:has(.film__cell:hover) { animation-play-state: paused; }

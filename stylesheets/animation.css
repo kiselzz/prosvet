@@ -98,8 +98,70 @@
   animation: camera-focus 1.25s ease-in-out;
 }
 
+/* Две радиокнопки без начального выбора: вспышка только после действия. */
+.camera__shutter--return { display: none; }
+#camera-toggle:checked ~ .camera__shutter--capture { display: none; }
+#camera-toggle:checked ~ .camera__shutter--return { display: block; }
+
 #camera-toggle:checked ~ .camera__photo .camera__flash {
-  animation: camera-warmth 1.25s ease-in-out;
+  animation: camera-shot-light .55s ease-out .24s;
+}
+#camera-return:checked ~ .camera__photo .camera__flash {
+  animation: camera-shot-light-return .55s ease-out .24s;
+}
+
+@keyframes camera-shot-light {
+  0%, 100% { opacity: 0; }
+  13% { opacity: .48; }
+  45% { opacity: .19; }
+}
+@keyframes camera-shot-light-return {
+  0%, 100% { opacity: 0; }
+  13% { opacity: .48; }
+  45% { opacity: .19; }
+}
+
+#camera-return:checked ~ .camera__photo img {
+  animation: camera-focus-return 1.25s ease-in-out;
+}
+@keyframes camera-focus-return {
+  0%, 100% { filter: blur(0); }
+  32%, 43% { filter: blur(clamp(5px, 1.1cqw, 22px)); }
+}
+#camera-return:checked ~ .camera__photo .camera__lit {
+  opacity: 0;
+  transition: opacity .42s ease .22s;
+}
+
+/* Слой вне контейнера плаката, чтобы охватить именно видимую область окна. */
+@supports selector(body:has(#camera-toggle:checked)) {
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: #fff3ac;
+    opacity: 0;
+    pointer-events: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    body:has(#camera-toggle:checked)::after {
+      animation: camera-screen-flash .42s ease-out .40s;
+    }
+    body:has(#camera-return:checked)::after {
+      animation: camera-screen-flash-return .42s ease-out .40s;
+    }
+  }
+}
+@keyframes camera-screen-flash {
+  0%, 100% { opacity: 0; }
+  12% { opacity: .24; }
+  40% { opacity: .12; }
+}
+@keyframes camera-screen-flash-return {
+  0%, 100% { opacity: 0; }
+  12% { opacity: .24; }
+  40% { opacity: .12; }
 }
 
 @keyframes camera-focus {
@@ -114,7 +176,9 @@
 
 @media (prefers-reduced-motion: reduce) {
   #camera-toggle:checked ~ .camera__photo img,
-  #camera-toggle:checked ~ .camera__photo .camera__flash {
+  #camera-toggle:checked ~ .camera__photo .camera__flash,
+  #camera-return:checked ~ .camera__photo img,
+  #camera-return:checked ~ .camera__photo .camera__flash {
     animation: none;
     transition-delay: 0s;
   }
@@ -304,6 +368,7 @@
 
 /* Фокус с клавиатуры для кнопок-label */
 #camera-toggle:focus-visible ~ .camera__shutter,
+#camera-return:focus-visible ~ .camera__shutter,
 #erase-on:focus-visible ~ .erase,
 #erase-off:focus-visible ~ .erase {
   outline: 3px solid #fff3ac;

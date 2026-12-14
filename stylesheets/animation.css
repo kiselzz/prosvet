@@ -292,15 +292,8 @@
 @media (hover: hover) and (pointer: fine) {
   .memory__mark:hover::after { opacity: 1; }
 }
-/* Наведение на фотографию даёт предпросмотр. Звезда фиксирует свет. */
+/* Свет в окнах включается только нажатием на знак, без предпросмотра при наведении. */
 .house__lit { transition: opacity .32s ease; }
-@media (hover: hover) and (pointer: fine) {
-  #house-toggle:not(:checked) ~ .memory__photo:hover .house__lit {
-    opacity: 1;
-    transition: opacity .38s ease;
-    transition-timing-function: var(--ignition);
-  }
-}
 #house-toggle:checked ~ .memory__photo .house__lit {
   opacity: 1;
   transition: opacity .42s ease .22s;

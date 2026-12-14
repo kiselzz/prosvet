@@ -554,12 +554,26 @@ body {
 }
 
 .memory__mark {
-  background-color: #000000; /* знак вырезан в SVG */
+  cursor: pointer;
   position: absolute;
   left: 34.63%;
   top: 39.877%;
   width: 27.512%;
-  pointer-events: none;
+}
+
+.memory__mark img { width: 100%; }
+
+.house, .house__lit, .house__warmth {
+  position: absolute;
+  inset: 0;
+}
+
+.house__lit, .house__warmth { opacity: 0; }
+.house__warmth { background: #fff3ac; }
+
+#house-toggle:focus-visible ~ .memory__mark {
+  outline: 2px solid #fff3ac;
+  outline-offset: 4px;
 }
 
 /* ---------- 7. Финал ---------- */

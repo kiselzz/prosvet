@@ -128,12 +128,32 @@
   background-color: #fff3ac;
 }
 
+/* Свет в окнах. Рамка и сквозной знак остаются резкими. */
+.memory__mark img { transition: filter .2s ease; }
+.memory__mark:hover img { filter: sepia(1) saturate(3) hue-rotate(10deg); }
+.house__lit { transition: opacity .32s ease; }
+#house-toggle:checked ~ .memory__photo .house__lit {
+  opacity: 1;
+  transition: opacity .42s ease .22s;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #house-toggle:checked ~ .memory__photo .house img {
+    animation: camera-focus 1.25s ease-in-out;
+  }
+  #house-toggle:checked ~ .memory__photo .house__warmth {
+    animation: camera-warmth 1.25s ease-in-out;
+  }
+}
+
+#erase-on:checked ~ .memory__frame-box .memory__mark { pointer-events: none; }
+
 /* Нажатие: единый процесс, 3.6 секунды */
 #erase-on:checked ~ .erase .erase__sprite {
   animation: aperture-close 1.1s steps(11) forwards; /* 12 кадров спрайта */
 }
 
-#erase-on:checked ~ .memory__frame-box .memory__photo img {
+#erase-on:checked ~ .memory__frame-box .house {
   animation: memory-fade 3.6s ease forwards;
 }
 
@@ -150,7 +170,7 @@
   animation: aperture-open 0.9s steps(11) forwards;
 }
 
-#erase-off:checked ~ .memory__frame-box .memory__photo img {
+#erase-off:checked ~ .memory__frame-box .house {
   animation: memory-restore 1.8s ease forwards;
 }
 

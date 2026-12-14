@@ -335,7 +335,7 @@
   </section>
 
   <!-- 6. Стирание воспоминаний: клик по кнопке (чекбокс + label) -->
-  <section class="memory">
+  <section class="memory" id="memory">
     <!-- Две радиокнопки: первая стирает воспоминание, вторая возвращает его -->
     <input class="toggle" type="radio" name="memory" id="erase-on" aria-label="Стереть воспоминания">
     <input class="toggle" type="radio" name="memory" id="erase-off" aria-label="Вернуть воспоминания">
@@ -353,13 +353,20 @@
     </label>
 
     <div class="memory__frame-box">
+      <input class="toggle" type="checkbox" id="house-toggle" aria-label="Свет в окнах дома">
       <div class="memory__photo">
-        <img src="images/memory-window.jpg" alt="Окно панельного дома вечером">
+        <div class="house">
+          <img src="images/house-off.webp" alt="Панельный дом с двумя силуэтами в окне">
+          <img class="house__lit" src="images/house-on.webp" alt="">
+          <span class="house__warmth"></span>
+        </div>
         <span class="memory__flash"></span>
         <span class="memory__afterimage"></span>
       </div>
       <img class="memory__frame" src="images/memory-frame.svg" alt="">
-      <img class="memory__mark" src="images/memory-shutter.svg" alt="">
+      <label class="memory__mark" for="house-toggle">
+        <img src="images/memory-shutter.svg" alt="">
+      </label>
     </div>
   </section>
 

@@ -104,21 +104,21 @@
 #camera-toggle:checked ~ .camera__shutter--return { display: block; }
 
 #camera-toggle:checked ~ .camera__photo .camera__flash {
-  animation: camera-shot-light .55s ease-out .24s;
+  animation: camera-shot-light .55s ease-out .05s;
 }
 #camera-return:checked ~ .camera__photo .camera__flash {
-  animation: camera-shot-light-return .55s ease-out .24s;
+  animation: camera-shot-light-return .55s ease-out .05s;
 }
 
 @keyframes camera-shot-light {
   0%, 100% { opacity: 0; }
-  13% { opacity: .48; }
-  45% { opacity: .19; }
+  13% { opacity: .66; }
+  45% { opacity: .25; }
 }
 @keyframes camera-shot-light-return {
   0%, 100% { opacity: 0; }
-  13% { opacity: .48; }
-  45% { opacity: .19; }
+  13% { opacity: .66; }
+  45% { opacity: .25; }
 }
 
 #camera-return:checked ~ .camera__photo img {
@@ -133,35 +133,32 @@
   transition: opacity .42s ease .22s;
 }
 
-/* Слой вне контейнера плаката, чтобы охватить именно видимую область окна. */
-@supports selector(body:has(#camera-toggle:checked)) {
-  body::after {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: 9999;
-    background: #fff3ac;
-    opacity: 0;
-    pointer-events: none;
+/* Независимый полноэкранный слой в body, вне .poster и его анимаций. */
+.camera-screen-flash {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #fff3ac;
+  opacity: 0;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  body:has(#camera-toggle:checked) > .camera-screen-flash {
+    animation: camera-screen-flash .65s ease-out .23s;
   }
-  @media (prefers-reduced-motion: no-preference) {
-    body:has(#camera-toggle:checked)::after {
-      animation: camera-screen-flash .42s ease-out .40s;
-    }
-    body:has(#camera-return:checked)::after {
-      animation: camera-screen-flash-return .42s ease-out .40s;
-    }
+  body:has(#camera-return:checked) > .camera-screen-flash {
+    animation: camera-screen-flash-return .65s ease-out .23s;
   }
 }
 @keyframes camera-screen-flash {
   0%, 100% { opacity: 0; }
-  12% { opacity: .24; }
-  40% { opacity: .12; }
+  8% { opacity: .58; }
+  24% { opacity: .36; }
 }
 @keyframes camera-screen-flash-return {
   0%, 100% { opacity: 0; }
-  12% { opacity: .24; }
-  40% { opacity: .12; }
+  8% { opacity: .58; }
+  24% { opacity: .36; }
 }
 
 @keyframes camera-focus {
@@ -182,6 +179,8 @@
     animation: none;
     transition-delay: 0s;
   }
+  #camera-toggle:checked ~ .camera__photo .camera__lit,
+  #camera-return:checked ~ .camera__photo .camera__lit { transition-delay: 0s; }
 }
 
 /* ---------- 4. Фотоплёнки ---------- */

@@ -8,6 +8,7 @@
 }
 .lamp { transition: opacity 1.4s ease; }
 @media (hover: hover) and (pointer: fine) {
+  .lamp { cursor: pointer; }
   .lamp:hover {
     opacity: 1;
     transition: opacity .32s ease;
@@ -19,12 +20,13 @@
 @media (prefers-reduced-motion: no-preference) {
   .lamp--intro {
     animation: first-light 1.85s ease-in-out var(--start) 1;
-    animation-composition: add;
   }
 }
 @keyframes first-light {
   0%, 100% { opacity: 0; }
-  12%, 59% { opacity: 1; }
+  7% { opacity: .92; }
+  12% { opacity: .53; }
+  19%, 59% { opacity: 1; }
 }
 @media (hover: hover) and (pointer: fine) {
   .lamp--intro:hover { opacity: 1 !important; }

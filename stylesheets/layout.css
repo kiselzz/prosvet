@@ -458,7 +458,7 @@ body {
   width: 33.536%;
 }
 
-/* Через вырезы в SVG виден фон плаката. */
+/* Векторная диафрагма с шестью лепестками. */
 .erase,
 .erase__back {
   grid-column: 2;
@@ -471,6 +471,7 @@ body {
 
 .erase {
   position: relative;
+  color: #fff;
 }
 
 /* Лежит поверх кнопки и скрыта, пока воспоминание не стёрто */
@@ -479,13 +480,11 @@ body {
   z-index: 2;
 }
 
-.erase__sprite {
+.iris {
   position: absolute;
   inset: 0;
-  background-color: #fff;
-  -webkit-mask: url("../images/aperture-mask.svg") 0 0 / 1200% 100% no-repeat;
-  mask: url("../images/aperture-mask.svg") 0 0 / 1200% 100% no-repeat;
-  mask-mode: alpha;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
 }
 

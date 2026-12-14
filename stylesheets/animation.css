@@ -110,12 +110,12 @@
 
 /* ---------- 6. Стирание воспоминаний ---------- */
 /* Наведение: меняется только цвет кнопки */
-.erase__sprite {
-  transition: background-color 0.5s ease;
+.erase {
+  transition: color 0.5s ease;
 }
 
-.erase:hover .erase__sprite {
-  background-color: #fff3ac;
+.erase:hover {
+  color: #fff3ac;
 }
 
 /* Когда воспоминание стёрто, поверх кнопки включается вторая label */
@@ -124,8 +124,8 @@
 }
 
 /* Наведение на верхнюю label красит кнопку под ней */
-.erase__back:hover + .erase .erase__sprite {
-  background-color: #fff3ac;
+.erase__back:hover + .erase {
+  color: #fff3ac;
 }
 
 /* Свет в окнах. Рамка и сквозной знак остаются резкими. */
@@ -159,8 +159,23 @@
 #erase-on:checked ~ .memory__frame-box .memory__mark { pointer-events: none; }
 
 /* Нажатие: единый процесс, 3.6 секунды */
-#erase-on:checked ~ .erase .erase__sprite {
-  animation: aperture-close 1.1s steps(11) forwards; /* 12 кадров спрайта */
+/* Снаружи диаметр постоянный. Внутренние кромки сходятся к центру. */
+.iris__ring {
+  transform-origin: 80px 80px;
+  transition: transform .75s cubic-bezier(.35,0,.2,1);
+}
+
+.iris__blade {
+  clip-path: polygon(143.334px 45.755px, 154.989px 78.691px, 143.334px 114.245px, 92.254px 110.640px, 111.754px 88.986px);
+  transition: clip-path .75s cubic-bezier(.35,0,.2,1);
+}
+
+#erase-on:checked ~ .erase .iris__ring {
+  transform: rotate(-24deg);
+}
+
+#erase-on:checked ~ .erase .iris__blade {
+  clip-path: polygon(143.334px 45.755px, 154.989px 78.691px, 143.334px 114.245px, 80.494px 81.522px, 81.357px 80.848px);
 }
 
 #erase-on:checked ~ .memory__frame-box .house {
@@ -176,24 +191,8 @@
 }
 
 /* Повторное нажатие: диафрагма открывается, фото возвращается */
-#erase-off:checked ~ .erase .erase__sprite {
-  animation: aperture-open 0.9s steps(11) forwards;
-}
-
 #erase-off:checked ~ .memory__frame-box .house {
   animation: memory-restore 1.8s ease forwards;
-}
-
-/* Спрайт: сдвигаем маску по полосе кадров */
-@keyframes aperture-close {
-  from { mask-position: 0 0; }
-  to   { mask-position: 100% 0; }
-}
-
-/* Диафрагма: те же кадры, но в обратную сторону */
-@keyframes aperture-open {
-  from { mask-position: 100% 0; }
-  to   { mask-position: 0 0; }
 }
 
 /* Фото возвращается: сначала проявляется размытым, потом становится чётким */

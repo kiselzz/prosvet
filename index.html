@@ -348,7 +348,22 @@
     <!-- Прозрачная кнопка поверх: появляется после стирания и возвращает фото -->
     <label class="erase__back" for="erase-off"></label>
     <label class="erase" for="erase-on">
-      <span class="erase__sprite"></span>
+      <svg class="iris" viewBox="0 0 600 204" preserveAspectRatio="none" aria-hidden="true">
+        <mask id="iris-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="600" height="204">
+          <rect width="600" height="204" fill="white"/>
+          <g transform="translate(16 7) scale(1.073)" fill="black">
+            <g class="iris__ring">
+              <g transform="rotate(0 80 80)"><rect class="iris__blade" width="160" height="160"/></g>
+              <g transform="rotate(60 80 80)"><rect class="iris__blade" width="160" height="160"/></g>
+              <g transform="rotate(120 80 80)"><rect class="iris__blade" width="160" height="160"/></g>
+              <g transform="rotate(180 80 80)"><rect class="iris__blade" width="160" height="160"/></g>
+              <g transform="rotate(240 80 80)"><rect class="iris__blade" width="160" height="160"/></g>
+              <g transform="rotate(300 80 80)"><rect class="iris__blade" width="160" height="160"/></g>
+            </g>
+          </g>
+        </mask>
+        <rect width="600" height="204" fill="currentColor" mask="url(#iris-cut)"/>
+      </svg>
       <img class="erase__text" src="images/erase-text.svg" alt="Нажми, чтобы стереть воспоминания">
     </label>
 

@@ -89,28 +89,35 @@
   transition: opacity .32s ease;
 }
 
-#camera-toggle:checked ~ .camera__photo .camera__lit {
+#camera-toggle:checked ~ .poster .camera__photo .camera__lit {
   opacity: 1;
   transition: opacity .42s ease .22s;
 }
 
-#camera-toggle:checked ~ .camera__photo img {
+#camera-toggle:checked ~ .poster .camera__photo img {
   animation: camera-focus 1.25s ease-in-out;
 }
 
-/* Две радиокнопки без начального выбора: вспышка только после действия. */
+/* Радиокнопки перед .poster: обычный CSS-селектор соседей работает без :has(). */
+.camera-toggle-state {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+
 .camera__shutter--return { display: none; }
-#camera-toggle:checked ~ .camera__shutter--capture { display: none; }
-#camera-toggle:checked ~ .camera__shutter--return { display: block; }
+#camera-toggle:checked ~ .poster .camera__shutter--capture { display: none; }
+#camera-toggle:checked ~ .poster .camera__shutter--return { display: block; }
 
 /* Белый пересвет начинается на снимке и переходит в общий световой импульс. */
 .camera__flash {
   background: radial-gradient(ellipse at center, #fff 0%, #fff 38%, #fff3ac 100%);
 }
-#camera-toggle:checked ~ .camera__photo .camera__flash {
+#camera-toggle:checked ~ .poster .camera__photo .camera__flash {
   animation: camera-shot-light .38s linear;
 }
-#camera-return:checked ~ .camera__photo .camera__flash {
+#camera-return:checked ~ .poster .camera__photo .camera__flash {
   animation: camera-shot-light-return .38s linear;
 }
 
@@ -129,14 +136,14 @@
   72% { opacity: .035; }
 }
 
-#camera-return:checked ~ .camera__photo img {
+#camera-return:checked ~ .poster .camera__photo img {
   animation: camera-focus-return 1.25s ease-in-out;
 }
 @keyframes camera-focus-return {
   0%, 100% { filter: blur(0); }
   32%, 43% { filter: blur(clamp(5px, 1.1cqw, 22px)); }
 }
-#camera-return:checked ~ .camera__photo .camera__lit {
+#camera-return:checked ~ .poster .camera__photo .camera__lit {
   opacity: 0;
   transition: opacity .42s ease .22s;
 }
@@ -151,10 +158,10 @@
   pointer-events: none;
 }
 @media (prefers-reduced-motion: no-preference) {
-  body:has(#camera-toggle:checked) > .camera-screen-flash {
+  #camera-toggle:checked ~ .camera-screen-flash {
     animation: camera-screen-flash .42s linear .025s;
   }
-  body:has(#camera-return:checked) > .camera-screen-flash {
+  #camera-return:checked ~ .camera-screen-flash {
     animation: camera-screen-flash-return .42s linear .025s;
   }
 }
@@ -184,15 +191,15 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #camera-toggle:checked ~ .camera__photo img,
-  #camera-toggle:checked ~ .camera__photo .camera__flash,
-  #camera-return:checked ~ .camera__photo img,
-  #camera-return:checked ~ .camera__photo .camera__flash {
+  #camera-toggle:checked ~ .poster .camera__photo img,
+  #camera-toggle:checked ~ .poster .camera__photo .camera__flash,
+  #camera-return:checked ~ .poster .camera__photo img,
+  #camera-return:checked ~ .poster .camera__photo .camera__flash {
     animation: none;
     transition-delay: 0s;
   }
-  #camera-toggle:checked ~ .camera__photo .camera__lit,
-  #camera-return:checked ~ .camera__photo .camera__lit { transition-delay: 0s; }
+  #camera-toggle:checked ~ .poster .camera__photo .camera__lit,
+  #camera-return:checked ~ .poster .camera__photo .camera__lit { transition-delay: 0s; }
 }
 
 /* ---------- 4. Фотоплёнки ---------- */
@@ -378,8 +385,8 @@
 }
 
 /* Фокус с клавиатуры для кнопок-label */
-#camera-toggle:focus-visible ~ .camera__shutter,
-#camera-return:focus-visible ~ .camera__shutter,
+#camera-toggle:focus-visible ~ .poster .camera__shutter,
+#camera-return:focus-visible ~ .poster .camera__shutter,
 #erase-on:focus-visible ~ .erase,
 #erase-off:focus-visible ~ .erase {
   outline: 3px solid #fff3ac;

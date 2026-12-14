@@ -13,7 +13,8 @@
     padding: 3cqw 2cqw;
   }
 
-  .erase {
+  .erase,
+  .erase__back {
     grid-column: 1 / -1;
     grid-row: 1;
     width: 80%;
@@ -76,7 +77,8 @@
     width: 100%;
   }
 
-  .erase {
+  .erase,
+  .erase__back {
     width: 88%;
   }
 

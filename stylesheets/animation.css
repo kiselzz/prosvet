@@ -110,11 +110,11 @@
 
 /* ---------- 6. Стирание воспоминаний ---------- */
 /* Наведение: меняется только цвет кнопки */
-.erase {
+.erase__sprite {
   transition: background-color 0.5s ease;
 }
 
-.erase:hover {
+.erase:hover .erase__sprite {
   background-color: #fff3ac;
 }
 
@@ -124,7 +124,7 @@
 }
 
 /* Наведение на верхнюю label красит кнопку под ней */
-.erase__back:hover + .erase {
+.erase__back:hover + .erase .erase__sprite {
   background-color: #fff3ac;
 }
 
@@ -184,16 +184,16 @@
   animation: memory-restore 1.8s ease forwards;
 }
 
-/* Спрайт: сдвигаем фон по полосе кадров */
+/* Спрайт: сдвигаем маску по полосе кадров */
 @keyframes aperture-close {
-  from { background-position: 0 0; }
-  to   { background-position: 100% 0; }
+  from { mask-position: 0 0; }
+  to   { mask-position: 100% 0; }
 }
 
 /* Диафрагма: те же кадры, но в обратную сторону */
 @keyframes aperture-open {
-  from { background-position: 100% 0; }
-  to   { background-position: 0 0; }
+  from { mask-position: 100% 0; }
+  to   { mask-position: 0 0; }
 }
 
 /* Фото возвращается: сначала проявляется размытым, потом становится чётким */

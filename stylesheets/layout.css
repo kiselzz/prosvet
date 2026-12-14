@@ -458,7 +458,7 @@ body {
   width: 33.536%;
 }
 
-/* Кнопка: белая плашка, чёрный текст и спрайт диафрагмы */
+/* Фото фасада просвечивает через вырезы в SVG. */
 .erase,
 .erase__back {
   grid-column: 2;
@@ -471,7 +471,7 @@ body {
 
 .erase {
   position: relative;
-  background-color: #ffffff;
+  background: #000 url("../images/memory-facade.jpg") center / cover no-repeat;
 }
 
 /* Лежит поверх кнопки и скрыта, пока воспоминание не стёрто */
@@ -482,14 +482,12 @@ body {
 
 .erase__sprite {
   position: absolute;
-  left: 2.66%;
-  top: 3.53%;
-  width: 28.6%;
-  aspect-ratio: 1;
-  background-image: url("../images/aperture-sprite.png");
-  background-size: 1200% 100%; /* 12 кадров в одной полосе */
-  background-position: 0 0;    /* первый кадр: диафрагма открыта */
-  background-repeat: no-repeat;
+  inset: 0;
+  background-color: #fff;
+  -webkit-mask: url("../images/aperture-mask.svg") 0 0 / 1200% 100% no-repeat;
+  mask: url("../images/aperture-mask.svg") 0 0 / 1200% 100% no-repeat;
+  mask-mode: alpha;
+  pointer-events: none;
 }
 
 .erase__text {

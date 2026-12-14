@@ -109,6 +109,33 @@
 }
 
 /* ---------- 6. Стирание воспоминаний ---------- */
+/* При стирании ритм квартир замирает, пока свет гаснет. */
+.flats__lights span::before {
+  animation: apartment-light var(--cycle) linear var(--phase) infinite;
+}
+
+@keyframes apartment-light {
+  0%, 37%, 100% { opacity: 0; }
+  40%, 96% { opacity: 1; }
+}
+
+.flats__lights span {
+  transition: opacity .38s ease var(--in);
+}
+
+#erase-on:checked ~ .memory__facade .flats__lights span {
+  opacity: 0;
+  transition-delay: var(--out);
+}
+
+#erase-on:checked ~ .memory__facade .flats__lights span::before {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flats__lights span::before { animation-play-state: paused; }
+}
+
 /* Наведение: меняется только цвет кнопки */
 .erase {
   transition: color 0.5s ease;

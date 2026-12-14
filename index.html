@@ -16,9 +16,11 @@
   <link rel="preload" as="image" href="images/hero-dark.webp" fetchpriority="high">
   <link rel="preload" as="image" href="images/hero-lit.webp" fetchpriority="high">
   <link rel="stylesheet" href="stylesheets/style.css?v=flash18">
-  <link rel="stylesheet" href="stylesheets/animation.css?v=flash19">
+  <link rel="stylesheet" href="stylesheets/animation.css?v=flash20">
 </head>
 <body>
+<input class="toggle camera-toggle-state" type="radio" name="camera-shot" id="camera-toggle" aria-label="Сделать снимок">
+<input class="toggle camera-toggle-state" type="radio" name="camera-shot" id="camera-return" aria-label="Вернуть исходный кадр">
 <main class="poster">
 
   <!-- 1. Первый экран: панельные дома -->
@@ -286,8 +288,6 @@
 
   <!-- 3. Фотоаппарат: клик по квадрату (чекбокс + label) -->
   <section class="camera">
-    <input class="toggle" type="radio" name="camera-shot" id="camera-toggle" aria-label="Сделать снимок">
-    <input class="toggle" type="radio" name="camera-shot" id="camera-return" aria-label="Вернуть исходный кадр">
     <div class="camera__photo">
       <img src="images/trumpet-off.webp" alt="Музыкант играет на трубе у окна, а кот смотрит на него" width="1698" height="902" loading="lazy" decoding="async">
       <img class="camera__lit" src="images/trumpet-on.webp" alt="" width="1708" height="921" loading="lazy" decoding="async">

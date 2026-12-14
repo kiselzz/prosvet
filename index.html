@@ -11,186 +11,185 @@
 
   <!-- 1. Первый экран: панельные дома -->
   <section class="hero">
-    <svg class="hero__stage" viewBox="0 0 1831 859" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Панельные дома">
-      <defs>
+    <div class="hero__stage">
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true">
         <filter id="facade-detail" color-interpolation-filters="sRGB">
           <feGaussianBlur stdDeviation=".8" result="soft"/>
           <feComposite in="SourceGraphic" in2="soft" operator="arithmetic" k2="1.36" k3="-.36"/>
         </filter>
-        <clipPath id="dish"><path d="M34 618H78V625C64 628 64 652 78 657V661H34Z"/></clipPath>
-      </defs>
-      <image href="images/hero-photo.jpg" width="1831" height="859" filter="url(#facade-detail)"/>
-      <image class="lamp" href="images/lamps/lamp-010.png" x="34" y="62" width="44" height="46" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-011.png" x="110" y="62" width="43" height="46" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-012.png" x="179" y="62" width="79" height="41" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-013.png" x="289" y="62" width="47" height="41" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-014.png" x="369" y="62" width="75" height="41" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-027.png" x="34" y="156" width="44" height="45" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-028.png" x="110" y="156" width="43" height="45" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-029.png" x="179" y="156" width="79" height="43" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-030.png" x="289" y="156" width="47" height="43" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-014.png" x="369" y="156" width="75" height="43" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-047.png" x="34" y="248" width="44" height="45" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-048.png" x="110" y="248" width="43" height="45" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-049.png" x="184" y="248" width="76" height="45" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-050.png" x="293" y="248" width="45" height="45" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-051.png" x="372" y="248" width="74" height="45" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-079.png" x="34" y="341" width="44" height="44" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-080.png" x="110" y="341" width="43" height="44" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-081.png" x="184" y="341" width="76" height="44" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-082.png" x="293" y="341" width="45" height="44" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-083.png" x="372" y="341" width="74" height="44" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-104.png" x="34" y="434" width="44" height="44" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-101.png" x="110" y="434" width="43" height="44" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-105.png" x="184" y="434" width="76" height="44" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-106.png" x="293" y="434" width="45" height="44" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-102.png" x="372" y="434" width="74" height="44" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-121.png" x="34" y="526" width="44" height="43" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-122.png" x="110" y="526" width="43" height="43" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-123.png" x="184" y="526" width="76" height="43" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-124.png" x="293" y="526" width="45" height="43" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-125.png" x="372" y="526" width="74" height="43" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-104.png" x="34" y="618" width="44" height="43" preserveAspectRatio="none" clip-path="url(#dish)"/>
-      <image class="lamp" href="images/lamps/lamp-140.png" x="110" y="618" width="43" height="43" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-141.png" x="184" y="618" width="76" height="43" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-142.png" x="293" y="618" width="45" height="43" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-143.png" x="372" y="618" width="74" height="43" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-150.png" x="35" y="708" width="44" height="45" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-151.png" x="111" y="708" width="43" height="45" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-123.png" x="185" y="708" width="76" height="45" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-142.png" x="295" y="708" width="44" height="45" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-143.png" x="373" y="708" width="74" height="45" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-161.png" x="35" y="800" width="44" height="46" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-162.png" x="111" y="800" width="43" height="46" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-163.png" x="185" y="800" width="76" height="39" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-164.png" x="294" y="800" width="45" height="46" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-165.png" x="373" y="800" width="74" height="46" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-008.png" x="844" y="11" width="38" height="37" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-009.png" x="909" y="11" width="38" height="37" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-001.png" x="974" y="10" width="63" height="37" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-002.png" x="1065" y="10" width="38" height="37" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-003.png" x="1131" y="10" width="62" height="31" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-016.png" x="844" y="87" width="38" height="36" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-017.png" x="909" y="87" width="38" height="36" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-018.png" x="974" y="86" width="63" height="36" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-019.png" x="1065" y="86" width="38" height="36" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-020.png" x="1131" y="86" width="62" height="36" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-031.png" x="844" y="163" width="38" height="37" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-032.png" x="909" y="163" width="38" height="37" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-033.png" x="974" y="162" width="63" height="37" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-034.png" x="1065" y="162" width="38" height="37" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-035.png" x="1131" y="162" width="62" height="37" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-054.png" x="845" y="239" width="38" height="37" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-055.png" x="910" y="239" width="38" height="37" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-056.png" x="975" y="238" width="63" height="37" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-057.png" x="1066" y="238" width="38" height="37" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-058.png" x="1132" y="238" width="62" height="37" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-073.png" x="845" y="316" width="38" height="36" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-074.png" x="910" y="316" width="38" height="36" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-075.png" x="975" y="315" width="63" height="30" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-019.png" x="1066" y="315" width="38" height="30" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-076.png" x="1132" y="315" width="62" height="30" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-097.png" x="846" y="392" width="38" height="35" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-098.png" x="911" y="392" width="38" height="35" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-099.png" x="976" y="391" width="63" height="35" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-093.png" x="1067" y="391" width="38" height="35" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-100.png" x="1133" y="391" width="62" height="35" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-111.png" x="846" y="467" width="38" height="36" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-112.png" x="911" y="467" width="38" height="36" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-113.png" x="976" y="467" width="63" height="36" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-114.png" x="1067" y="467" width="38" height="36" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-115.png" x="1133" y="467" width="62" height="36" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-127.png" x="846" y="542" width="38" height="36" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-128.png" x="911" y="542" width="38" height="36" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-129.png" x="976" y="542" width="63" height="36" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-114.png" x="1067" y="542" width="38" height="36" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-115.png" x="1133" y="542" width="62" height="36" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-144.png" x="847" y="618" width="38" height="36" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-145.png" x="912" y="618" width="38" height="36" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-129.png" x="977" y="618" width="63" height="30" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-093.png" x="1068" y="618" width="38" height="30" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-146.png" x="1134" y="618" width="62" height="30" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-152.png" x="847" y="693" width="38" height="37" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-153.png" x="912" y="693" width="38" height="37" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-158.png" x="977" y="693" width="63" height="37" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-159.png" x="1068" y="693" width="38" height="37" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-160.png" x="1134" y="693" width="62" height="37" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-156.png" x="848" y="769" width="38" height="36" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-157.png" x="913" y="769" width="38" height="36" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-158.png" x="978" y="769" width="63" height="36" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-159.png" x="1069" y="769" width="38" height="30" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-160.png" x="1135" y="769" width="62" height="30" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-006.png" x="1617" y="0" width="62" height="40" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-007.png" x="1724" y="0" width="62" height="40" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-022.png" x="1617" y="102" width="62" height="60" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-023.png" x="1724" y="102" width="62" height="60" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-045.png" x="1617" y="226" width="62" height="59" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-046.png" x="1724" y="226" width="62" height="59" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-089.png" x="1617" y="348" width="62" height="60" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-090.png" x="1724" y="348" width="62" height="60" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-117.png" x="1618" y="470" width="62" height="60" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-118.png" x="1725" y="470" width="62" height="60" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-138.png" x="1618" y="592" width="62" height="62" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-139.png" x="1725" y="592" width="62" height="62" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-154.png" x="1618" y="715" width="62" height="60" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-155.png" x="1725" y="715" width="62" height="60" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-168.png" x="1619" y="837" width="62" height="22" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-169.png" x="1726" y="837" width="62" height="22" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-036.png" x="1242" y="174" width="17" height="17" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-037.png" x="1271" y="174" width="29" height="17" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-036.png" x="1242" y="208" width="17" height="17" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-037.png" x="1271" y="208" width="29" height="17" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-036.png" x="1242" y="242" width="17" height="17" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-037.png" x="1271" y="242" width="29" height="17" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-036.png" x="1242" y="277" width="17" height="17" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-037.png" x="1271" y="277" width="29" height="17" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-036.png" x="1242" y="311" width="17" height="17" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-037.png" x="1271" y="311" width="29" height="17" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-036.png" x="1242" y="345" width="17" height="17" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-037.png" x="1271" y="345" width="29" height="17" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-036.png" x="1242" y="379" width="17" height="17" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-037.png" x="1271" y="379" width="29" height="17" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-036.png" x="1242" y="413" width="17" height="17" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-037.png" x="1271" y="413" width="29" height="17" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-036.png" x="1242" y="446" width="17" height="17" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-037.png" x="1271" y="446" width="29" height="17" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-036.png" x="1242" y="481" width="17" height="17" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-037.png" x="1271" y="481" width="29" height="17" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-036.png" x="1242" y="515" width="17" height="17" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-037.png" x="1271" y="515" width="29" height="17" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-036.png" x="1242" y="549" width="17" height="17" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-037.png" x="1271" y="549" width="29" height="17" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-036.png" x="1242" y="583" width="17" height="17" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-037.png" x="1271" y="583" width="29" height="17" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-036.png" x="1242" y="616" width="17" height="17" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-037.png" x="1271" y="616" width="29" height="17" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-038.png" x="611" y="196" width="16" height="10" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-039.png" x="633" y="196" width="10" height="10" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-072.png" x="649" y="196" width="14" height="10" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-038.png" x="611" y="215" width="16" height="10" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-039.png" x="633" y="215" width="10" height="10" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-072.png" x="649" y="215" width="14" height="10" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-038.png" x="611" y="233" width="16" height="10" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-039.png" x="633" y="233" width="10" height="10" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-072.png" x="649" y="233" width="14" height="10" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-038.png" x="611" y="251" width="16" height="10" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-039.png" x="633" y="251" width="10" height="10" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-072.png" x="649" y="251" width="14" height="10" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-038.png" x="611" y="269" width="16" height="10" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-039.png" x="633" y="269" width="10" height="10" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-072.png" x="649" y="269" width="14" height="10" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-039.png" x="633" y="287" width="10" height="10" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-072.png" x="649" y="287" width="14" height="10" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-039.png" x="633" y="305" width="10" height="10" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-072.png" x="649" y="305" width="14" height="10" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-039.png" x="633" y="322" width="10" height="10" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-072.png" x="649" y="322" width="14" height="10" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-039.png" x="633" y="340" width="10" height="10" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-072.png" x="649" y="340" width="14" height="10" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-039.png" x="633" y="359" width="10" height="10" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-072.png" x="649" y="359" width="14" height="10" preserveAspectRatio="none"/>
-      <image class="lamp" href="images/lamps/lamp-038.png" x="596" y="196" width="12" height="10" preserveAspectRatio="none"/>
-    </svg>
+      </svg>
+      <img class="hero__photo" src="images/hero-photo.jpg" alt="Панельные дома">
+      <img class="lamp lamp-001" src="images/lamps/lamp-001.png" alt="">
+      <img class="lamp lamp-002" src="images/lamps/lamp-002.png" alt="">
+      <img class="lamp lamp-003" src="images/lamps/lamp-003.png" alt="">
+      <img class="lamp lamp-004" src="images/lamps/lamp-004.png" alt="">
+      <img class="lamp lamp-005" src="images/lamps/lamp-005.png" alt="">
+      <img class="lamp lamp-006" src="images/lamps/lamp-006.png" alt="">
+      <img class="lamp lamp-007" src="images/lamps/lamp-007.png" alt="">
+      <img class="lamp lamp-008" src="images/lamps/lamp-008.png" alt="">
+      <img class="lamp lamp-009" src="images/lamps/lamp-009.png" alt="">
+      <img class="lamp lamp-010" src="images/lamps/lamp-010.png" alt="">
+      <img class="lamp lamp-011" src="images/lamps/lamp-011.png" alt="">
+      <img class="lamp lamp-012" src="images/lamps/lamp-012.png" alt="">
+      <img class="lamp lamp-013" src="images/lamps/lamp-013.png" alt="">
+      <img class="lamp lamp-014" src="images/lamps/lamp-014.png" alt="">
+      <img class="lamp lamp-015" src="images/lamps/lamp-015.png" alt="">
+      <img class="lamp lamp-016" src="images/lamps/lamp-016.png" alt="">
+      <img class="lamp lamp-017" src="images/lamps/lamp-017.png" alt="">
+      <img class="lamp lamp-018" src="images/lamps/lamp-018.png" alt="">
+      <img class="lamp lamp-019" src="images/lamps/lamp-019.png" alt="">
+      <img class="lamp lamp-020" src="images/lamps/lamp-020.png" alt="">
+      <img class="lamp lamp-021" src="images/lamps/lamp-021.png" alt="">
+      <img class="lamp lamp-022" src="images/lamps/lamp-022.png" alt="">
+      <img class="lamp lamp-023" src="images/lamps/lamp-023.png" alt="">
+      <img class="lamp lamp-024" src="images/lamps/lamp-024.png" alt="">
+      <img class="lamp lamp-025" src="images/lamps/lamp-025.png" alt="">
+      <img class="lamp lamp-026" src="images/lamps/lamp-026.png" alt="">
+      <img class="lamp lamp-027" src="images/lamps/lamp-027.png" alt="">
+      <img class="lamp lamp-028" src="images/lamps/lamp-028.png" alt="">
+      <img class="lamp lamp-029" src="images/lamps/lamp-029.png" alt="">
+      <img class="lamp lamp-030" src="images/lamps/lamp-030.png" alt="">
+      <img class="lamp lamp-031" src="images/lamps/lamp-031.png" alt="">
+      <img class="lamp lamp-032" src="images/lamps/lamp-032.png" alt="">
+      <img class="lamp lamp-033" src="images/lamps/lamp-033.png" alt="">
+      <img class="lamp lamp-034" src="images/lamps/lamp-034.png" alt="">
+      <img class="lamp lamp-035" src="images/lamps/lamp-035.png" alt="">
+      <img class="lamp lamp-036" src="images/lamps/lamp-036.png" alt="">
+      <img class="lamp lamp-037" src="images/lamps/lamp-037.png" alt="">
+      <img class="lamp lamp-038" src="images/lamps/lamp-038.png" alt="">
+      <img class="lamp lamp-039" src="images/lamps/lamp-039.png" alt="">
+      <img class="lamp lamp-040" src="images/lamps/lamp-040.png" alt="">
+      <img class="lamp lamp-041" src="images/lamps/lamp-041.png" alt="">
+      <img class="lamp lamp-042" src="images/lamps/lamp-042.png" alt="">
+      <img class="lamp lamp-043" src="images/lamps/lamp-043.png" alt="">
+      <img class="lamp lamp-044" src="images/lamps/lamp-044.png" alt="">
+      <img class="lamp lamp-045" src="images/lamps/lamp-045.png" alt="">
+      <img class="lamp lamp-046" src="images/lamps/lamp-046.png" alt="">
+      <img class="lamp lamp-047" src="images/lamps/lamp-047.png" alt="">
+      <img class="lamp lamp-048" src="images/lamps/lamp-048.png" alt="">
+      <img class="lamp lamp-049" src="images/lamps/lamp-049.png" alt="">
+      <img class="lamp lamp-050" src="images/lamps/lamp-050.png" alt="">
+      <img class="lamp lamp-051" src="images/lamps/lamp-051.png" alt="">
+      <img class="lamp lamp-052" src="images/lamps/lamp-052.png" alt="">
+      <img class="lamp lamp-053" src="images/lamps/lamp-053.png" alt="">
+      <img class="lamp lamp-054" src="images/lamps/lamp-054.png" alt="">
+      <img class="lamp lamp-055" src="images/lamps/lamp-055.png" alt="">
+      <img class="lamp lamp-056" src="images/lamps/lamp-056.png" alt="">
+      <img class="lamp lamp-057" src="images/lamps/lamp-057.png" alt="">
+      <img class="lamp lamp-058" src="images/lamps/lamp-058.png" alt="">
+      <img class="lamp lamp-059" src="images/lamps/lamp-059.png" alt="">
+      <img class="lamp lamp-060" src="images/lamps/lamp-060.png" alt="">
+      <img class="lamp lamp-061" src="images/lamps/lamp-061.png" alt="">
+      <img class="lamp lamp-062" src="images/lamps/lamp-062.png" alt="">
+      <img class="lamp lamp-063" src="images/lamps/lamp-063.png" alt="">
+      <img class="lamp lamp-064" src="images/lamps/lamp-064.png" alt="">
+      <img class="lamp lamp-065" src="images/lamps/lamp-065.png" alt="">
+      <img class="lamp lamp-066" src="images/lamps/lamp-066.png" alt="">
+      <img class="lamp lamp-067" src="images/lamps/lamp-067.png" alt="">
+      <img class="lamp lamp-068" src="images/lamps/lamp-068.png" alt="">
+      <img class="lamp lamp-069" src="images/lamps/lamp-069.png" alt="">
+      <img class="lamp lamp-070" src="images/lamps/lamp-070.png" alt="">
+      <img class="lamp lamp-071" src="images/lamps/lamp-071.png" alt="">
+      <img class="lamp lamp-072" src="images/lamps/lamp-072.png" alt="">
+      <img class="lamp lamp-073" src="images/lamps/lamp-073.png" alt="">
+      <img class="lamp lamp-074" src="images/lamps/lamp-074.png" alt="">
+      <img class="lamp lamp-075" src="images/lamps/lamp-075.png" alt="">
+      <img class="lamp lamp-076" src="images/lamps/lamp-076.png" alt="">
+      <img class="lamp lamp-077" src="images/lamps/lamp-077.png" alt="">
+      <img class="lamp lamp-078" src="images/lamps/lamp-078.png" alt="">
+      <img class="lamp lamp-079" src="images/lamps/lamp-079.png" alt="">
+      <img class="lamp lamp-080" src="images/lamps/lamp-080.png" alt="">
+      <img class="lamp lamp-081" src="images/lamps/lamp-081.png" alt="">
+      <img class="lamp lamp-082" src="images/lamps/lamp-082.png" alt="">
+      <img class="lamp lamp-083" src="images/lamps/lamp-083.png" alt="">
+      <img class="lamp lamp-084" src="images/lamps/lamp-084.png" alt="">
+      <img class="lamp lamp-085" src="images/lamps/lamp-085.png" alt="">
+      <img class="lamp lamp-086" src="images/lamps/lamp-086.png" alt="">
+      <img class="lamp lamp-087" src="images/lamps/lamp-087.png" alt="">
+      <img class="lamp lamp-088" src="images/lamps/lamp-088.png" alt="">
+      <img class="lamp lamp-089" src="images/lamps/lamp-089.png" alt="">
+      <img class="lamp lamp-090" src="images/lamps/lamp-090.png" alt="">
+      <img class="lamp lamp-091" src="images/lamps/lamp-091.png" alt="">
+      <img class="lamp lamp-092" src="images/lamps/lamp-092.png" alt="">
+      <img class="lamp lamp-093" src="images/lamps/lamp-093.png" alt="">
+      <img class="lamp lamp-094" src="images/lamps/lamp-094.png" alt="">
+      <img class="lamp lamp-095" src="images/lamps/lamp-095.png" alt="">
+      <img class="lamp lamp-096" src="images/lamps/lamp-096.png" alt="">
+      <img class="lamp lamp-097" src="images/lamps/lamp-097.png" alt="">
+      <img class="lamp lamp-098" src="images/lamps/lamp-098.png" alt="">
+      <img class="lamp lamp-099" src="images/lamps/lamp-099.png" alt="">
+      <img class="lamp lamp-100" src="images/lamps/lamp-100.png" alt="">
+      <img class="lamp lamp-101" src="images/lamps/lamp-101.png" alt="">
+      <img class="lamp lamp-102" src="images/lamps/lamp-102.png" alt="">
+      <img class="lamp lamp-103" src="images/lamps/lamp-103.png" alt="">
+      <img class="lamp lamp-104" src="images/lamps/lamp-104.png" alt="">
+      <img class="lamp lamp-105" src="images/lamps/lamp-105.png" alt="">
+      <img class="lamp lamp-106" src="images/lamps/lamp-106.png" alt="">
+      <img class="lamp lamp-107" src="images/lamps/lamp-107.png" alt="">
+      <img class="lamp lamp-108" src="images/lamps/lamp-108.png" alt="">
+      <img class="lamp lamp-109" src="images/lamps/lamp-109.png" alt="">
+      <img class="lamp lamp-110" src="images/lamps/lamp-110.png" alt="">
+      <img class="lamp lamp-111" src="images/lamps/lamp-111.png" alt="">
+      <img class="lamp lamp-112" src="images/lamps/lamp-112.png" alt="">
+      <img class="lamp lamp-113" src="images/lamps/lamp-113.png" alt="">
+      <img class="lamp lamp-114" src="images/lamps/lamp-114.png" alt="">
+      <img class="lamp lamp-115" src="images/lamps/lamp-115.png" alt="">
+      <img class="lamp lamp-116" src="images/lamps/lamp-116.png" alt="">
+      <img class="lamp lamp-117" src="images/lamps/lamp-117.png" alt="">
+      <img class="lamp lamp-118" src="images/lamps/lamp-118.png" alt="">
+      <img class="lamp lamp-119" src="images/lamps/lamp-119.png" alt="">
+      <img class="lamp lamp-120" src="images/lamps/lamp-120.png" alt="">
+      <img class="lamp lamp-121" src="images/lamps/lamp-121.png" alt="">
+      <img class="lamp lamp-122" src="images/lamps/lamp-122.png" alt="">
+      <img class="lamp lamp-123" src="images/lamps/lamp-123.png" alt="">
+      <img class="lamp lamp-124" src="images/lamps/lamp-124.png" alt="">
+      <img class="lamp lamp-125" src="images/lamps/lamp-125.png" alt="">
+      <img class="lamp lamp-126" src="images/lamps/lamp-126.png" alt="">
+      <img class="lamp lamp-127" src="images/lamps/lamp-127.png" alt="">
+      <img class="lamp lamp-128" src="images/lamps/lamp-128.png" alt="">
+      <img class="lamp lamp-129" src="images/lamps/lamp-129.png" alt="">
+      <img class="lamp lamp-130" src="images/lamps/lamp-130.png" alt="">
+      <img class="lamp lamp-131" src="images/lamps/lamp-131.png" alt="">
+      <img class="lamp lamp-132" src="images/lamps/lamp-132.png" alt="">
+      <img class="lamp lamp-133" src="images/lamps/lamp-133.png" alt="">
+      <img class="lamp lamp-134" src="images/lamps/lamp-134.png" alt="">
+      <img class="lamp lamp-135" src="images/lamps/lamp-135.png" alt="">
+      <img class="lamp lamp-136" src="images/lamps/lamp-136.png" alt="">
+      <img class="lamp lamp-137" src="images/lamps/lamp-137.png" alt="">
+      <img class="lamp lamp-138" src="images/lamps/lamp-138.png" alt="">
+      <img class="lamp lamp-139" src="images/lamps/lamp-139.png" alt="">
+      <img class="lamp lamp-140" src="images/lamps/lamp-140.png" alt="">
+      <img class="lamp lamp-141" src="images/lamps/lamp-141.png" alt="">
+      <img class="lamp lamp-142" src="images/lamps/lamp-142.png" alt="">
+      <img class="lamp lamp-143" src="images/lamps/lamp-143.png" alt="">
+      <img class="lamp lamp-144" src="images/lamps/lamp-144.png" alt="">
+      <img class="lamp lamp-145" src="images/lamps/lamp-145.png" alt="">
+      <img class="lamp lamp-146" src="images/lamps/lamp-146.png" alt="">
+      <img class="lamp lamp-147" src="images/lamps/lamp-147.png" alt="">
+      <img class="lamp lamp-148" src="images/lamps/lamp-148.png" alt="">
+      <img class="lamp lamp-149" src="images/lamps/lamp-149.png" alt="">
+      <img class="lamp lamp-150" src="images/lamps/lamp-150.png" alt="">
+      <img class="lamp lamp-151" src="images/lamps/lamp-151.png" alt="">
+      <img class="lamp lamp-152" src="images/lamps/lamp-152.png" alt="">
+      <img class="lamp lamp-153" src="images/lamps/lamp-153.png" alt="">
+      <img class="lamp lamp-154" src="images/lamps/lamp-154.png" alt="">
+      <img class="lamp lamp-155" src="images/lamps/lamp-155.png" alt="">
+      <img class="lamp lamp-156" src="images/lamps/lamp-156.png" alt="">
+      <img class="lamp lamp-157" src="images/lamps/lamp-157.png" alt="">
+      <img class="lamp lamp-158" src="images/lamps/lamp-158.png" alt="">
+      <img class="lamp lamp-159" src="images/lamps/lamp-159.png" alt="">
+      <img class="lamp lamp-160" src="images/lamps/lamp-160.png" alt="">
+      <img class="lamp lamp-161" src="images/lamps/lamp-161.png" alt="">
+      <img class="lamp lamp-162" src="images/lamps/lamp-162.png" alt="">
+      <img class="lamp lamp-163" src="images/lamps/lamp-163.png" alt="">
+      <img class="lamp lamp-164" src="images/lamps/lamp-164.png" alt="">
+      <img class="lamp lamp-165" src="images/lamps/lamp-165.png" alt="">
+      <img class="lamp lamp-166" src="images/lamps/lamp-166.png" alt="">
+      <img class="lamp lamp-167" src="images/lamps/lamp-167.png" alt="">
+      <img class="lamp lamp-168" src="images/lamps/lamp-168.png" alt="">
+      <img class="lamp lamp-169" src="images/lamps/lamp-169.png" alt="">
+      <img class="lamp lamp-170" src="images/lamps/lamp-170.png" alt="">
+    </div>
     <img class="hero__logo" src="images/hero-logo.svg" alt="Просвет">
   </section>
 

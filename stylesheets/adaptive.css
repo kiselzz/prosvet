@@ -10,7 +10,7 @@
     column-gap: 2cqw;
     row-gap: 3cqw;
     aspect-ratio: auto;
-    padding: 3cqw 2cqw;
+    padding: 0 2cqw 3cqw;
   }
 
   .erase,
@@ -70,7 +70,6 @@
     grid-template-columns: repeat(4, 1fr);
     gap: 6cqw 3cqw;
     padding: 0 5cqw;
-    margin: 4cqw 0;
   }
 
   .windows__row .window:nth-child(n) {
@@ -83,7 +82,7 @@
   }
 
   .memory {
-    padding: 4cqw 4cqw;
+    padding: 0 4cqw 4cqw;
     column-gap: 3cqw;
   }
 }

@@ -58,7 +58,7 @@ body {
 
 /* ---------- 2 и 5. Бегущие строки и окна ---------- */
 .windows {
-  --ticker-gap: clamp(12px, 1.4cqw, 26px);
+  --ticker-gap: clamp(18px, 2.1cqw, 39px);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   row-gap: var(--ticker-gap);

@@ -1,5 +1,5 @@
 /* style.css — подключает все файлы стилей в нужном порядке */
 @import url("reset.css?v=lights7");
-@import url("fonts.css?v=webfonts1");
-@import url("layout.css?v=credits2");
-@import url("adaptive.css?v=credits1");
+@import url("fonts.css?v=credits-font1");
+@import url("layout.css?v=credits-font1");
+@import url("adaptive.css?v=credits-font1");

@@ -551,7 +551,7 @@ body {
   justify-content: space-between;
   gap: clamp(16px, 3cqw, 56px);
   padding: clamp(18px, 2.8cqw, 40px) 2cqw;
-  font: 400 clamp(14px, 1.25cqw, 19px)/1.35 Arial, sans-serif;
+  font: 400 clamp(12px, 1.15cqw, 17px)/1.4 "Prosvet Credits", Arial, sans-serif;
 }
 .credits__text {
   display: flex;

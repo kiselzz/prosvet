@@ -29,3 +29,12 @@
   font-display: swap;
 }
 body { font-family: Arial, Helvetica, sans-serif; }
+
+/* Расширенная версия шрифта финальной надписи для имён и номера группы. */
+@font-face {
+  font-family: "Prosvet Credits";
+  src: url("../fonts/prosvet-credits.woff") format("woff");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}

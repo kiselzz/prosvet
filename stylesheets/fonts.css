@@ -1,8 +1,31 @@
-/* fonts.css — шрифты.
-   Весь текст плаката («Просвет», бегущая строка, кнопка, подпись) нарисован в Figma и лежит в SVG/JPG,
-   поэтому отдельные файлы шрифтов не нужны. Папка fonts оставлена по требованию структуры проекта.
-   Если шрифты появятся, подключаются так:
-   @font-face { font-family: "Имя"; src: url("../fonts/файл.woff2") format("woff2"); }  */
-body {
-  font-family: Arial, Helvetica, sans-serif; /* запасной шрифт на случай, если картинки не загрузятся */
+/* Локальные веб-шрифты проекта. Глифы восстановлены из оригинальной типографики.
+   В HTML используется обычный текст; SVG остаётся только для графики. */
+@font-face {
+  font-family: "Prosvet Brand";
+  src: url("../fonts/prosvet-brand.woff") format("woff");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
 }
+@font-face {
+  font-family: "Prosvet Ticker";
+  src: url("../fonts/prosvet-ticker.woff") format("woff");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Prosvet Erase";
+  src: url("../fonts/prosvet-erase.woff") format("woff");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Prosvet Caption";
+  src: url("../fonts/prosvet-caption.woff") format("woff");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+body { font-family: Arial, Helvetica, sans-serif; }

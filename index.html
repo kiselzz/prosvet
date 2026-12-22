@@ -15,8 +15,12 @@
   <meta property="og:image:alt" content="Чёрно-белые фасады панельных домов">
   <link rel="preload" as="image" href="images/hero-dark.webp" fetchpriority="high">
   <link rel="preload" as="image" href="images/hero-lit.webp" fetchpriority="high">
-  <link rel="stylesheet" href="stylesheets/style.css?v=flash18">
-  <link rel="stylesheet" href="stylesheets/animation.css?v=caption30">
+  <link rel="preload" href="fonts/prosvet-brand.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="fonts/prosvet-ticker.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="fonts/prosvet-erase.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="fonts/prosvet-caption.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="stylesheets/style.css?v=webfonts1">
+  <link rel="stylesheet" href="stylesheets/animation.css?v=webfonts1">
   <style>
     /* Согнутая фотография: освещённый кадр доступен только после клика.
        visibility не позволяет старому правилу :hover показать его из кеша. */
@@ -244,15 +248,15 @@
       <g class="lamp"><svg x="650" y="360" width="5" height="9" viewBox="917 534 13 30" preserveAspectRatio="none" overflow="hidden"><use href="#lit-facade"/></svg><svg x="657" y="360" width="5" height="9" viewBox="935 534 13 30" preserveAspectRatio="none" overflow="hidden"><use href="#lit-facade"/></svg><rect x="650" y="360" width="12" height="9" fill="url(#glass-edge)"/></g>
       <g class="lamp"><svg x="598" y="197" width="3" height="9" viewBox="1069 760 13 31" preserveAspectRatio="none" overflow="hidden"><use href="#lit-facade"/></svg><svg x="603" y="197" width="4" height="9" viewBox="1087 760 13 31" preserveAspectRatio="none" overflow="hidden"><use href="#lit-facade"/></svg><rect x="598" y="197" width="9" height="9" fill="url(#glass-edge)"/></g>
     </svg>
-    <img class="hero__logo" src="images/hero-logo.svg" alt="Просвет" width="922" height="216" decoding="async">
+    <h1 class="hero__logo brand-panel"><span class="brand-word">ПРОСВЕТ</span></h1>
   </section>
 
   <!-- 2. Бегущие строки и окна -->
   <section class="windows" id="windows-1">
     <div class="marquee marquee--left">
       <div class="marquee__track">
-        <div class="marquee__group"><img src="images/ticker.svg" alt="" width="707" height="34" loading="lazy" decoding="async"><img src="images/ticker.svg" alt="" width="707" height="34" loading="lazy" decoding="async"><img src="images/ticker.svg" alt="" width="707" height="34" loading="lazy" decoding="async"></div>
-        <div class="marquee__group" aria-hidden="true"><img src="images/ticker.svg" alt="" width="707" height="34" loading="lazy" decoding="async"><img src="images/ticker.svg" alt="" width="707" height="34" loading="lazy" decoding="async"><img src="images/ticker.svg" alt="" width="707" height="34" loading="lazy" decoding="async"></div>
+        <div class="marquee__group"><span class="marquee__text">ЗА КАЖДЫМ ОКНОМ ЧЬЯ-ТО ЖИЗНЬ</span><span class="marquee__text">ЗА КАЖДЫМ ОКНОМ ЧЬЯ-ТО ЖИЗНЬ</span><span class="marquee__text">ЗА КАЖДЫМ ОКНОМ ЧЬЯ-ТО ЖИЗНЬ</span></div>
+        <div class="marquee__group" aria-hidden="true"><span class="marquee__text">ЗА КАЖДЫМ ОКНОМ ЧЬЯ-ТО ЖИЗНЬ</span><span class="marquee__text">ЗА КАЖДЫМ ОКНОМ ЧЬЯ-ТО ЖИЗНЬ</span><span class="marquee__text">ЗА КАЖДЫМ ОКНОМ ЧЬЯ-ТО ЖИЗНЬ</span></div>
       </div>
     </div>
     <div class="windows__row">
@@ -291,8 +295,8 @@
     </div>
     <div class="marquee marquee--right">
       <div class="marquee__track">
-        <div class="marquee__group"><img src="images/ticker.svg" alt="" width="707" height="34" loading="lazy" decoding="async"><img src="images/ticker.svg" alt="" width="707" height="34" loading="lazy" decoding="async"><img src="images/ticker.svg" alt="" width="707" height="34" loading="lazy" decoding="async"></div>
-        <div class="marquee__group" aria-hidden="true"><img src="images/ticker.svg" alt="" width="707" height="34" loading="lazy" decoding="async"><img src="images/ticker.svg" alt="" width="707" height="34" loading="lazy" decoding="async"><img src="images/ticker.svg" alt="" width="707" height="34" loading="lazy" decoding="async"></div>
+        <div class="marquee__group"><span class="marquee__text">ЗА КАЖДЫМ ОКНОМ ЧЬЯ-ТО ЖИЗНЬ</span><span class="marquee__text">ЗА КАЖДЫМ ОКНОМ ЧЬЯ-ТО ЖИЗНЬ</span><span class="marquee__text">ЗА КАЖДЫМ ОКНОМ ЧЬЯ-ТО ЖИЗНЬ</span></div>
+        <div class="marquee__group" aria-hidden="true"><span class="marquee__text">ЗА КАЖДЫМ ОКНОМ ЧЬЯ-ТО ЖИЗНЬ</span><span class="marquee__text">ЗА КАЖДЫМ ОКНОМ ЧЬЯ-ТО ЖИЗНЬ</span><span class="marquee__text">ЗА КАЖДЫМ ОКНОМ ЧЬЯ-ТО ЖИЗНЬ</span></div>
       </div>
     </div>
   </section>
@@ -352,8 +356,8 @@
   <section class="windows" id="windows-2">
     <div class="marquee marquee--left">
       <div class="marquee__track">
-        <div class="marquee__group"><img src="images/ticker.svg" alt="" width="707" height="34" loading="lazy" decoding="async"><img src="images/ticker.svg" alt="" width="707" height="34" loading="lazy" decoding="async"><img src="images/ticker.svg" alt="" width="707" height="34" loading="lazy" decoding="async"></div>
-        <div class="marquee__group" aria-hidden="true"><img src="images/ticker.svg" alt="" width="707" height="34" loading="lazy" decoding="async"><img src="images/ticker.svg" alt="" width="707" height="34" loading="lazy" decoding="async"><img src="images/ticker.svg" alt="" width="707" height="34" loading="lazy" decoding="async"></div>
+        <div class="marquee__group"><span class="marquee__text">ЗА КАЖДЫМ ОКНОМ ЧЬЯ-ТО ЖИЗНЬ</span><span class="marquee__text">ЗА КАЖДЫМ ОКНОМ ЧЬЯ-ТО ЖИЗНЬ</span><span class="marquee__text">ЗА КАЖДЫМ ОКНОМ ЧЬЯ-ТО ЖИЗНЬ</span></div>
+        <div class="marquee__group" aria-hidden="true"><span class="marquee__text">ЗА КАЖДЫМ ОКНОМ ЧЬЯ-ТО ЖИЗНЬ</span><span class="marquee__text">ЗА КАЖДЫМ ОКНОМ ЧЬЯ-ТО ЖИЗНЬ</span><span class="marquee__text">ЗА КАЖДЫМ ОКНОМ ЧЬЯ-ТО ЖИЗНЬ</span></div>
       </div>
     </div>
     <div class="windows__row">
@@ -392,8 +396,8 @@
     </div>
     <div class="marquee marquee--right">
       <div class="marquee__track">
-        <div class="marquee__group"><img src="images/ticker.svg" alt="" width="707" height="34" loading="lazy" decoding="async"><img src="images/ticker.svg" alt="" width="707" height="34" loading="lazy" decoding="async"><img src="images/ticker.svg" alt="" width="707" height="34" loading="lazy" decoding="async"></div>
-        <div class="marquee__group" aria-hidden="true"><img src="images/ticker.svg" alt="" width="707" height="34" loading="lazy" decoding="async"><img src="images/ticker.svg" alt="" width="707" height="34" loading="lazy" decoding="async"><img src="images/ticker.svg" alt="" width="707" height="34" loading="lazy" decoding="async"></div>
+        <div class="marquee__group"><span class="marquee__text">ЗА КАЖДЫМ ОКНОМ ЧЬЯ-ТО ЖИЗНЬ</span><span class="marquee__text">ЗА КАЖДЫМ ОКНОМ ЧЬЯ-ТО ЖИЗНЬ</span><span class="marquee__text">ЗА КАЖДЫМ ОКНОМ ЧЬЯ-ТО ЖИЗНЬ</span></div>
+        <div class="marquee__group" aria-hidden="true"><span class="marquee__text">ЗА КАЖДЫМ ОКНОМ ЧЬЯ-ТО ЖИЗНЬ</span><span class="marquee__text">ЗА КАЖДЫМ ОКНОМ ЧЬЯ-ТО ЖИЗНЬ</span><span class="marquee__text">ЗА КАЖДЫМ ОКНОМ ЧЬЯ-ТО ЖИЗНЬ</span></div>
       </div>
     </div>
   </section>
@@ -434,7 +438,7 @@
           <span style="left:91.375%;top:76.663%;width:6.426%;height:14.543%;--size:1556.140% 687.597%;--pos:97.6506% 89.7098%;--cycle:15.85s;--phase:-11.43s;--out:2.825s;--in:0.122s"></span>
         </div>
       </div>
-      <img class="memory__logo" src="images/memory-logo.svg" alt="Просвет, повторяющийся логотип" width="220" height="241" loading="lazy" decoding="async">
+      <div class="memory__logo brand-panel" role="img" aria-label="Просвет, повторяющийся логотип"><div class="brand-stack" aria-hidden="true"><span class="brand-word">ПРОСВЕТ</span><span class="brand-word">ПРОСВЕТ</span><span class="brand-word">ПРОСВЕТ</span><span class="brand-word">ПРОСВЕТ</span><span class="brand-word">ПРОСВЕТ</span></div></div>
     </div>
 
     <!-- Прозрачная кнопка поверх: появляется после стирания и возвращает фото -->
@@ -456,7 +460,7 @@
         </mask>
         <rect width="600" height="204" fill="currentColor" mask="url(#iris-cut)"/>
       </svg>
-      <img class="erase__text" src="images/erase-text.svg" alt="Нажми, чтобы стереть воспоминания" width="359" height="135" loading="lazy" decoding="async">
+      <span class="erase__text"><span>НАЖМИ ЧТОБЫ</span><span>СТЕРЕТЬ</span><span>ВОСПОМИНАНИЯ</span></span>
     </label>
 
     <div class="memory__frame-box">
@@ -479,8 +483,7 @@
 
   <!-- 7. Финал: окна гаснут -->
   <section class="final">
-    <svg class="final__image" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 507" role="img" aria-labelledby="prosvet-final-caption">
-      <title id="prosvet-final-caption">В окнах гаснет свет, но память остаётся</title>
+    <svg class="final__image" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 507" role="img" aria-label="Силуэты домов, в окнах гаснет свет">
       <style>
         .final__image { background: #000 url("images/film-grain-4.svg") repeat; background-size: 128px 128px; }
         .final__image .light { fill: #fff3ac; animation: prosvet-final-window-fade 3s ease var(--delay) forwards; }
@@ -494,62 +497,10 @@
           .final__image .light:active { fill: #fff3ac !important; }
         }
       </style>
-      <defs>
-        <path id="letter-в" d="M0 0H18L23 5V10L20 13L23 16V21L18 26H0ZM5 5V10.5H16L18 9V7L16 5ZM5 15.5V21H16L18 19V17L16 15.5Z"/>
-        <path id="letter-о" d="M6 0H17L24 7V19L17 26H6L0 20V6ZM8 5L5 8V18L8 21H15L19 17V9L15 5Z"/>
-        <path id="letter-к" d="M0 0H5V10H8L19 -1L23 3L13 13L24 23L20 27L8 15H5V26H0Z"/>
-        <path id="letter-н" d="M0 0H5V10H18V0H23V26H18V15H5V26H0Z"/>
-        <path id="letter-а" d="M4 0H18L23 5V26H5L0 21V16L6 10H18V7L16 5H4ZM8 15L5 18V19L7 21H18V15Z"/>
-        <path id="letter-х" d="M0 3L4 -1L12 8.5L20 -1L24 3L15.5 13L24 23L20 27L12 17L4 27L0 23L8.5 13Z"/>
-        <path id="letter-г" d="M0 0H21V5H5V26H0Z"/>
-        <path id="letter-с" d="M6 0H17L23 6L20 9H18L15 5H8L5 8V18L8 21H15L19 17H23V20L17 26H6L0 20V6Z"/>
-        <path id="letter-е" d="M6 0H17L23 6V12L19 15H5V18L8 21H18L21 23L18 26H6L0 20V6ZM5 10H18V8L15 5H8L5 8Z"/>
-        <path id="letter-т" d="M0 0H24V5H14.5V26H9.5V5H0Z"/>
-        <path id="letter-п" d="M0 0H23V26H18V5H5V26H0Z"/>
-        <path id="letter-м" d="M0 0H4L12 9L20 0H24V26H19V10L12 18L5 10V26H0Z"/>
-        <path id="letter-я" d="M6 0H23V26H18V16H15L5 26H0V24L8 16H5L0 11V6ZM7 5L5 7V9L7 11H18V5Z"/>
-        <path id="letter-ь" d="M0 0H5V8H17L24 15V20L18 26H0ZM5 13V21H16L19 18V16L16 13Z"/>
-      </defs>
       <rect width="1440" height="507" fill="transparent"/>
       <g fill="#fff" fill-rule="evenodd">
         <!-- Сложенные углы -->
         <path d="M25 75L72 18L78 20L80 27L179 29L635 27L655 95L653 169L595 218L528 216L296 217L64 221L26 161ZM33 82L33 158L36 163L96 185L76 212L297 208L527 207L583 209L567 177L645 163L647 103L604 68L626 36L579 38L180 37L82 35L92 65ZM35 76L85 61L74 28ZM612 67L647 95L631 39ZM40 170L67 214L88 188ZM575 182L591 211L641 169Z"/>
-        <g class="final__line final__line--1" transform="translate(0 81.8) skewY(-.14)">
-          <use href="#letter-в" x="82"/>
-          <use href="#letter-о" x="137"/>
-          <use href="#letter-к" x="166"/>
-          <use href="#letter-н" x="194"/>
-          <use href="#letter-а" x="223"/>
-          <use href="#letter-х" x="251"/>
-          <use href="#letter-г" x="302"/>
-          <use href="#letter-а" x="327"/>
-          <use href="#letter-с" x="354"/>
-          <use href="#letter-н" x="382"/>
-          <use href="#letter-е" x="410"/>
-          <use href="#letter-т" x="438"/>
-          <use href="#letter-с" x="487"/>
-          <use href="#letter-в" x="516"/>
-          <use href="#letter-е" x="544"/>
-          <use href="#letter-т" x="573"/>
-        </g>
-        <g class="final__line final__line--2" transform="translate(0 128) skewY(-.14)">
-          <use href="#letter-н" x="82"/>
-          <use href="#letter-о" x="112"/>
-          <use href="#letter-п" x="165"/>
-          <use href="#letter-а" x="194"/>
-          <use href="#letter-м" x="222"/>
-          <use href="#letter-я" x="251"/>
-          <use href="#letter-т" x="279"/>
-          <use href="#letter-ь" x="309"/>
-          <use href="#letter-о" x="361"/>
-          <use href="#letter-с" x="390"/>
-          <use href="#letter-т" x="419"/>
-          <use href="#letter-а" x="449"/>
-          <use href="#letter-е" x="477"/>
-          <use href="#letter-т" x="506"/>
-          <use href="#letter-с" x="535"/>
-          <use href="#letter-я" x="565"/>
-        </g>
         <!-- Антенны -->
         <path fill-rule="nonzero" d="M142 339V285H148V337ZM126 294L161 291V297L126 300ZM126 309L161 306V312L126 315Z
         M486 337V286H492V337ZM469 295L504 292V298L469 301ZM470 309L505 306V312L470 315Z
@@ -578,6 +529,7 @@
         <path fill="#fff3ac" d="M371 420H399V453L371 452Z"/>
       </g>
     </svg>
+    <p class="final__caption"><span class="final__line final__line--1">В ОКНАХ ГАСНЕТ СВЕТ</span><span class="final__line final__line--2">НО ПАМЯТЬ ОСТАЕТСЯ</span></p>
   </section>
 
 </main>

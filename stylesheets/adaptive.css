@@ -42,7 +42,7 @@
     --ticker-h: 3.98cqw; /* бегущая строка крупнее */
   }
 
-  .marquee__group img {
+  .marquee__text {
     margin-right: 2cqw;
   }
 

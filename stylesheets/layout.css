@@ -52,17 +52,24 @@ body {
   width: 64.006%;
   aspect-ratio: 921.68 / 215.98;
   margin: 0;
-  pointer-events: none;
+  pointer-events: auto;
 }
 
-/* Белая плашка и прозрачные буквы, как в исходном логотипе.
-   Screen пропускает свет и фотографию через чёрные буквы. */
+/* Белая плашка и непрозрачный фирменный текст. */
 .brand-panel {
   background: #fff;
   color: #000;
-  mix-blend-mode: screen;
+  mix-blend-mode: normal;
+  pointer-events: auto;
   container-type: inline-size;
   font-weight: 400;
+  transition: color .28s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .brand-panel:hover { color: #fff3ac; }
+}
+@media (hover: none), (pointer: coarse) {
+  .brand-panel:active { color: #fff3ac; }
 }
 /* Небольшие неровности только внешней белой плашки.
    Фирменные буквы, пропорции и расположение логотипа не меняются. */
@@ -354,7 +361,7 @@ body {
   transform: translateY(-50%);
   width: 33.536%;
   aspect-ratio: 219.66 / 241.12;
-  pointer-events: none;
+  pointer-events: auto;
 }
 .brand-stack {
   position: absolute;
@@ -432,7 +439,7 @@ body {
   position: absolute;
   inset: 1.344% 1.097%;
   /* фото обрезано по форме рамки */
-  clip-path: polygon(25.15% 17.41%, 0% 17.41%, 0% 76.32%, 17.36% 90.77%, 14.18% 100%, 77.6% 100%, 72.89% 90.52%, 100% 84.52%, 100% 19.42%, 69.74% 17.37%, 71.04% 0%, 27.7% 0%);
+  clip-path: polygon(25.148% 17.204%, 12.644% 17.738%, 0.138% 17.498%, 0.571% 37.051%, 0.018% 56.936%, 0.153% 76.315%, 9.173% 83.890%, 17.363% 90.772%, 14.274% 99.705%, 35.442% 99.282%, 55.487% 100.000%, 77.601% 99.742%, 72.891% 90.524%, 86.154% 87.885%, 99.812% 84.523%, 99.497% 62.827%, 100.000% 42.206%, 99.886% 19.420%, 84.314% 18.971%, 69.740% 17.368%, 71.039% 0.081%, 55.786% 0.578%, 41.276% 0.000%, 27.699% 0.191%);
 }
 
 .memory__photo img {

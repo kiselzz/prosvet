@@ -549,8 +549,8 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: clamp(12px, 1.6cqw, 30px);
-  padding: clamp(18px, 2.8cqw, 40px) 2cqw;
+  gap: 1.2cqw;
+  padding: clamp(18px, 2.15cqw, 32px) 2cqw;
   font: 400 1.805556cqw/1.35 "Prosvet Credits", Arial, sans-serif;
 }
 .credits__text {
@@ -558,10 +558,11 @@ body {
   flex: 1 1 auto;
   min-width: 0;
   align-items: center;
-  gap: clamp(12px, 1.6cqw, 30px);
+  justify-content: space-between;
+  gap: 1.2cqw;
 }
 .credits__text span { white-space: nowrap; }
-.credits__text span:nth-child(2) { white-space: normal; min-width: 0; }
+.credits__curator { line-height: 1.2; }
 .credits__logo {
   display: block;
   flex: 0 0 auto;

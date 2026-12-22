@@ -82,14 +82,14 @@
 @media (max-width: 899px) {
   .credits {
     padding: 18px 4cqw 22px;
-    gap: 12px;
+    gap: 14px;
     font-size: max(11px, 1.805556cqw);
   }
   .credits__text {
     flex-direction: column;
     align-items: flex-start;
-    gap: 6px;
+    gap: 9px;
   }
-  .credits__text span, .credits__text span:nth-child(2) { white-space: normal; }
-  .credits__logo { width: clamp(92px, 31cqw, 140px); }
+  .credits__text span { white-space: normal; }
+  .credits__logo { width: clamp(82px, 26cqw, 140px); }
 }

@@ -540,6 +540,8 @@ body {
 
 /* ---------- 8. Авторский подвал ---------- */
 .credits {
+  position: relative;
+  margin-top: -1px; /* перекрывает субпиксельный шов между SVG и подвалом */
   box-sizing: border-box;
   width: 100%;
   background: #fff;
@@ -565,5 +567,5 @@ body {
   width: clamp(124px, 13.2cqw, 220px);
   height: auto;
   /* Исходный логотип из скриншота: чёрный знак на белом, без фактуры фона. */
-  filter: grayscale(1) contrast(4) invert(1);
+  filter: grayscale(1) brightness(1.13) contrast(5) invert(1);
 }

@@ -539,36 +539,28 @@
 
 
 /* ---------- Финал: свет гаснет, память остаётся ---------- */
-/* Без поддержки scroll-driven анимаций надпись видна, последний свет остаётся. */
+/* Свет включён у каждого окна. Наведение гасит только выбранное окно. */
 .final__line, .final__fold { opacity: 1; }
-.final__image .light { fill: #000; }
-.final__memory-light { filter: drop-shadow(0 0 2px #fff3ac); }
+.final__image .light {
+  fill: #fff3ac;
+  pointer-events: all;
+  transition: fill .85s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .final__image .light:hover { fill: #000; transition-duration: .16s; }
+}
+@media (hover: none), (pointer: coarse) {
+  .final__image .light:active { fill: #000; transition-duration: .16s; }
+}
 
 @keyframes final-line-reveal {
   from { opacity: 0; }
   to { opacity: 1; }
 }
-@keyframes final-window-fade {
-  0%, 15% { fill: #fff3ac; }
-  55% { fill: #b7a56c; }
-  83% { fill: #51482b; }
-  100% { fill: #000; }
-}
-@keyframes final-memory-glow {
-  0% { filter: drop-shadow(0 0 1px #fff3ac); }
-  55% { filter: drop-shadow(0 0 7px #fff3ac); }
-  100% { filter: drop-shadow(0 0 2px #fff3ac); }
-}
 /* Отдельные имена запускают отсчёт заново при смене CSS-состояния. */
 @keyframes final-line-timed {
   from { opacity: 0; }
   to { opacity: 1; }
-}
-@keyframes final-window-timed {
-  0%, 15% { fill: #fff3ac; }
-  55% { fill: #b7a56c; }
-  83% { fill: #51482b; }
-  100% { fill: #000; }
 }
 /* Зарегистрированная CSS-переменная меняет состояние при входе финала.
    Style query запускает обычные временные анимации, даже если скролл остановился. */
@@ -599,11 +591,6 @@
     .final__fold { animation-range: entry 0% entry 22%; }
     .final__line--1 { animation-range: entry 12% entry 43%; }
     .final__line--2 { animation-range: entry 65% entry 95%; }
-    .final__image .light {
-      animation: final-window-fade 1ms linear both;
-      animation-timeline: --prosvet-final;
-      animation-range: entry var(--fade-start) entry var(--fade-end);
-    }
     @container final-scene style(--final-in-view: 1) {
       .final__fold {
         animation: final-line-timed .6s ease-out both;
@@ -614,17 +601,11 @@
       .final__line--2 {
         animation: final-line-timed .95s ease-out 3.15s both;
       }
-      .final__image .light {
-        animation: final-window-timed 1.15s ease-in-out var(--delay) both;
-      }
-      .final__memory-light {
-        animation: final-memory-glow 2.1s ease-in-out 3.1s both;
-      }
     }
   }
 }
 /* При уменьшенном движении финал сразу отображается в завершённом виде. */
 @media (prefers-reduced-motion: reduce) {
   .final__fold, .final__line { opacity: 1; animation: none; }
-  .final__image .light { fill: #000 !important; animation: none; }
+  .final__image .light { transition-duration: 0s; }
 }

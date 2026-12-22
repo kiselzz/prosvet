@@ -544,6 +544,7 @@
 .final__image .light {
   fill: #fff3ac;
   pointer-events: all;
+  shape-rendering: geometricPrecision;
   transition: fill .85s ease;
 }
 @media (hover: hover) and (pointer: fine) {

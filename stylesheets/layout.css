@@ -549,9 +549,10 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1.2cqw;
+  gap: 1cqw;
   padding: clamp(18px, 2.15cqw, 32px) 2cqw;
   font: 400 1.805556cqw/1.35 "Prosvet Credits", Arial, sans-serif;
+  letter-spacing: -.035em;
 }
 .credits__text {
   display: flex;
@@ -559,14 +560,13 @@ body {
   min-width: 0;
   align-items: center;
   justify-content: space-between;
-  gap: 1.2cqw;
+  gap: 1cqw;
 }
 .credits__text span { white-space: nowrap; }
-.credits__curator { line-height: 1.2; }
 .credits__logo {
   display: block;
   flex: 0 0 auto;
-  width: clamp(124px, 13.2cqw, 220px);
+  width: clamp(92px, 10.5cqw, 180px);
   height: auto;
   /* Исходный логотип из скриншота: чёрный знак на белом, без фактуры фона. */
   filter: grayscale(1) brightness(1.13) contrast(5) invert(1);

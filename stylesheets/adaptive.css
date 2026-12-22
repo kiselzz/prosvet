@@ -77,3 +77,19 @@
     gap: 4cqw;
   }
 }
+
+/* У подвала на узком экране подписи остаются слева, логотип справа. */
+@media (max-width: 699px) {
+  .credits {
+    padding: 18px 4cqw 22px;
+    gap: 12px;
+    font-size: clamp(12px, 3.35cqw, 14px);
+  }
+  .credits__text {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .credits__text span { white-space: normal; }
+  .credits__logo { width: clamp(92px, 31cqw, 140px); }
+}

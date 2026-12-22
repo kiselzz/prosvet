@@ -349,8 +349,8 @@
   position: absolute;
   inset: 0;
   background-color: #fff3ac;
-  -webkit-mask: url("../images/memory-shutter.svg") center / contain no-repeat;
-  mask: url("../images/memory-shutter.svg") center / contain no-repeat;
+  -webkit-mask: url("../images/memory-shutter.svg?v=drawn1") center / contain no-repeat;
+  mask: url("../images/memory-shutter.svg?v=drawn1") center / contain no-repeat;
   pointer-events: none;
   opacity: 0;
   transition: opacity .2s ease;

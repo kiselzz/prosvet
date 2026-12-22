@@ -20,7 +20,7 @@
   <link rel="preload" href="fonts/prosvet-erase.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="fonts/prosvet-caption.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="stylesheets/style.css?v=drawn2">
-  <link rel="stylesheet" href="stylesheets/animation.css?v=drawn1">
+  <link rel="stylesheet" href="stylesheets/animation.css?v=final2">
   <style>
     /* Согнутая фотография: освещённый кадр доступен только после клика.
        visibility не позволяет старому правилу :hover показать его из кеша. */
@@ -486,12 +486,11 @@
     <svg class="final__image" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 507" role="img" aria-label="Силуэты домов, в окнах гаснет свет">
       <style>
         .final__image { background: #000 url("images/film-grain-4.svg") repeat; background-size: 128px 128px; }
-        .final__image .light { fill: #fff3ac; animation: prosvet-final-window-fade 3s ease var(--delay) forwards; }
-        @keyframes prosvet-final-window-fade { to { fill: #000; } }
+        .final__image .light { transition: filter .2s ease; }
         @media (hover: hover) and (pointer: fine) {
           .final__image { cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2228%22%20height%3D%2228%22%20viewBox%3D%220%200%2028%2028%22%3E%3Cpath%20d%3D%22M5%2011V5H11%20M17%205H23V11%20M23%2017V23H17%20M11%2023H5V17%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%223.5%22%20stroke-linejoin%3D%22miter%22%2F%3E%3Cpath%20d%3D%22M5%2011V5H11%20M17%205H23V11%20M23%2017V23H17%20M11%2023H5V17%22%20fill%3D%22none%22%20stroke%3D%22%23fff3ac%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22miter%22%2F%3E%3Ccircle%20cx%3D%2214%22%20cy%3D%2214%22%20r%3D%221.4%22%20fill%3D%22%23fff3ac%22%20stroke%3D%22%23000%22%20stroke-width%3D%220.7%22%2F%3E%3C%2Fsvg%3E") 14 14, auto; }
           .final__image .light { cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2228%22%20height%3D%2228%22%20viewBox%3D%220%200%2028%2028%22%3E%3Cpath%20d%3D%22M3%2010V3H10%20M18%203H25V10%20M25%2018V25H18%20M10%2025H3V18%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%223.5%22%20stroke-linejoin%3D%22miter%22%2F%3E%3Cpath%20d%3D%22M3%2010V3H10%20M18%203H25V10%20M25%2018V25H18%20M10%2025H3V18%22%20fill%3D%22none%22%20stroke%3D%22%23fff3ac%22%20stroke-width%3D%222.2%22%20stroke-linejoin%3D%22miter%22%2F%3E%3Ccircle%20cx%3D%2214%22%20cy%3D%2214%22%20r%3D%224%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%223%22%2F%3E%3Ccircle%20cx%3D%2214%22%20cy%3D%2214%22%20r%3D%224%22%20fill%3D%22none%22%20stroke%3D%22%23fff3ac%22%20stroke-width%3D%221.5%22%2F%3E%3Ccircle%20cx%3D%2214%22%20cy%3D%2214%22%20r%3D%221.8%22%20fill%3D%22%23fff3ac%22%20stroke%3D%22%23000%22%20stroke-width%3D%220.7%22%2F%3E%3C%2Fsvg%3E") 14 14, pointer; }
-          .final__image .light:hover { animation: none; }
+          .final__image .light:hover { fill: #fff3ac !important; filter: drop-shadow(0 0 3px #fff3ac); }
         }
         @media (hover: none), (pointer: coarse) {
           .final__image .light:active { fill: #fff3ac !important; }
@@ -500,7 +499,7 @@
       <rect width="1440" height="507" fill="transparent"/>
       <g fill="#fff" fill-rule="evenodd">
         <!-- Сложенные углы -->
-        <path d="M25 75L72 18L78 20L80 27L179 29L635 27L655 95L653 169L595 218L528 216L296 217L64 221L26 161ZM33 82L33 158L36 163L96 185L76 212L297 208L527 207L583 209L567 177L645 163L647 103L604 68L626 36L579 38L180 37L82 35L92 65ZM35 76L85 61L74 28ZM612 67L647 95L631 39ZM40 170L67 214L88 188ZM575 182L591 211L641 169Z"/>
+        <path class="final__fold" d="M25 75L72 18L78 20L80 27L179 29L635 27L655 95L653 169L595 218L528 216L296 217L64 221L26 161ZM33 82L33 158L36 163L96 185L76 212L297 208L527 207L583 209L567 177L645 163L647 103L604 68L626 36L579 38L180 37L82 35L92 65ZM35 76L85 61L74 28ZM612 67L647 95L631 39ZM40 170L67 214L88 188ZM575 182L591 211L641 169Z"/>
         <!-- Антенны -->
         <path fill-rule="nonzero" d="M142 339V285H148V337ZM126 294L161 291V297L126 300ZM126 309L161 306V312L126 315Z
         M486 337V286H492V337ZM469 295L504 292V298L469 301ZM470 309L505 306V312L470 315Z
@@ -522,11 +521,11 @@
         <path d="M425 365L565 353L566 453L544 448L536 424L484 420L470 438L447 441L440 461H425Z M441 378L476 377V408H441ZM502 378L536 377V408H502Z"/>
       </g>
       <g>
-        <path class="light" style="--delay:2s" d="M1379 285L1413 283.5L1412 317L1380 318.8Z"/>
-        <path class="light" style="--delay:3.5s" d="M791 318L824 316L822 349.5L789 348Z"/>
-        <path class="light" style="--delay:5s" d="M1147 361L1184.8 359L1183 395.6L1148 396Z"/>
-        <path class="light" style="--delay:6.5s" d="M321 420.8L349.6 419.5L348.5 453L321.3 451.6Z"/>
-        <path fill="#fff3ac" d="M371.5 421L398.8 419L399.3 452.2L370.8 453Z"/>
+        <path class="light" style="--delay:.75s;--fade-start:22%;--fade-end:43%" d="M1379 285L1413 283.5L1412 317L1380 318.8Z"/>
+        <path class="light" style="--delay:1.45s;--fade-start:35%;--fade-end:56%" d="M791 318L824 316L822 349.5L789 348Z"/>
+        <path class="light" style="--delay:2.15s;--fade-start:50%;--fade-end:72%" d="M1147 361L1184.8 359L1183 395.6L1148 396Z"/>
+        <path class="light" style="--delay:2.85s;--fade-start:65%;--fade-end:88%" d="M321 420.8L349.6 419.5L348.5 453L321.3 451.6Z"/>
+        <path class="final__memory-light" fill="#fff3ac" d="M371.5 421L398.8 419L399.3 452.2L370.8 453Z"/>
       </g>
     </svg>
     <p class="final__caption"><span class="final__line final__line--1">В ОКНАХ ГАСНЕТ СВЕТ</span><span class="final__line final__line--2">НО ПАМЯТЬ ОСТАЕТСЯ</span></p>

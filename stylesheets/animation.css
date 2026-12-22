@@ -538,38 +538,93 @@
 }
 
 
-/* ---------- Финальная фраза: две строки проявляются по очереди ---------- */
-/* Если view-timeline не поддерживается, подпись сразу видна целиком. */
-.final__line { opacity: 1; }
+/* ---------- Финал: свет гаснет, память остаётся ---------- */
+/* Без поддержки scroll-driven анимаций надпись видна, последний свет остаётся. */
+.final__line, .final__fold { opacity: 1; }
+.final__image .light { fill: #000; }
+.final__memory-light { filter: drop-shadow(0 0 2px #fff3ac); }
+
 @keyframes final-line-reveal {
   from { opacity: 0; }
   to { opacity: 1; }
 }
+@keyframes final-window-fade {
+  0%, 15% { fill: #fff3ac; }
+  55% { fill: #b7a56c; }
+  83% { fill: #51482b; }
+  100% { fill: #000; }
+}
+@keyframes final-memory-glow {
+  0% { filter: drop-shadow(0 0 1px #fff3ac); }
+  55% { filter: drop-shadow(0 0 7px #fff3ac); }
+  100% { filter: drop-shadow(0 0 2px #fff3ac); }
+}
+/* Отдельные имена запускают отсчёт заново при смене CSS-состояния. */
+@keyframes final-line-timed {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes final-window-timed {
+  0%, 15% { fill: #fff3ac; }
+  55% { fill: #b7a56c; }
+  83% { fill: #51482b; }
+  100% { fill: #000; }
+}
+/* Зарегистрированная CSS-переменная меняет состояние при входе финала.
+   Style query запускает обычные временные анимации, даже если скролл остановился. */
+@property --final-in-view {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
+}
+@keyframes final-entry-state {
+  from { --final-in-view: 0; }
+  to { --final-in-view: 1; }
+}
 @supports (animation-timeline: view()) and (animation-range: entry 0% entry 100%) {
   @media (prefers-reduced-motion: no-preference) {
-    html, body { overflow-x: clip; }
-    .poster { overflow: clip; }
-    .final { view-timeline-name: --prosvet-final; view-timeline-axis: block; }
-    .final__line {
+    .poster > .final {
+      container-name: final-scene;
+      view-timeline-name: --prosvet-final;
+      view-timeline-axis: block;
+      animation: prosvet-reveal 1ms ease-out both, final-entry-state 1ms steps(1, end) both;
+      animation-timeline: view(), view();
+      animation-range: entry 0% entry 60%, entry 0% entry 12%;
+    }
+    /* Запасной вариант для браузеров без style queries: та же последовательность по скроллу. */
+    .final__fold, .final__line {
       animation: final-line-reveal 1ms ease-out both;
       animation-timeline: --prosvet-final;
     }
-    .final__line--1 { animation-range: entry 0% entry 45%; }
-    .final__line--2 { animation-range: entry 40% entry 95%; }
+    .final__fold { animation-range: entry 0% entry 22%; }
+    .final__line--1 { animation-range: entry 12% entry 43%; }
+    .final__line--2 { animation-range: entry 65% entry 95%; }
+    .final__image .light {
+      animation: final-window-fade 1ms linear both;
+      animation-timeline: --prosvet-final;
+      animation-range: entry var(--fade-start) entry var(--fade-end);
+    }
+    @container final-scene style(--final-in-view: 1) {
+      .final__fold {
+        animation: final-line-timed .6s ease-out both;
+      }
+      .final__line--1 {
+        animation: final-line-timed .75s ease-out .25s both;
+      }
+      .final__line--2 {
+        animation: final-line-timed .95s ease-out 3.15s both;
+      }
+      .final__image .light {
+        animation: final-window-timed 1.15s ease-in-out var(--delay) both;
+      }
+      .final__memory-light {
+        animation: final-memory-glow 2.1s ease-in-out 3.1s both;
+      }
+    }
   }
 }
-/* При поддержке CSS-триггеров строки проявляются по времени после входа
-   финала в экран, даже если посетитель перестал прокручивать страницу. */
-@supports (timeline-trigger: --prosvet-caption view() entry 0% exit 100%) and (animation-trigger: --prosvet-caption play-forwards) {
-  @media (prefers-reduced-motion: no-preference) {
-    .final { timeline-trigger: --prosvet-caption view() entry 0% exit 100%; }
-    .final__line {
-      animation: final-line-reveal .6s ease-out both;
-      animation-timeline: auto;
-      animation-range: normal;
-      animation-trigger: --prosvet-caption play-forwards;
-    }
-    .final__line--1 { animation-delay: .1s; }
-    .final__line--2 { animation-delay: .7s; }
-  }
+/* При уменьшенном движении финал сразу отображается в завершённом виде. */
+@media (prefers-reduced-motion: reduce) {
+  .final__fold, .final__line { opacity: 1; animation: none; }
+  .final__image .light { fill: #000 !important; animation: none; }
 }
